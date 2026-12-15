@@ -1,0 +1,15 @@
+/* Copy-book bundled fonts. Loaded only when self-education mode is on. Declaring a face downloads nothing;
+   a file is fetched from this site only when a font is shown or picked. Each font-family is exactly the family name inside the file.
+   Licences: fonts/copybook/licenses/FONTS-LICENSES.txt */
+@font-face{font-family:"Roboto Condensed";src:url("../fonts/copybook/roboto-condensed.woff2") format("woff2");font-display:swap}
+@font-face{font-family:"CB Rounded Two";src:url("../fonts/copybook/cb-rounded-two.woff2") format("woff2");font-display:swap}
+@font-face{font-family:"CB Rounded One";src:url("../fonts/copybook/cb-rounded-one.woff2") format("woff2");font-display:swap}
+@font-face{font-family:"Bebas Neue";src:url("../fonts/copybook/bebas-neue.woff2") format("woff2");font-display:swap}
+@font-face{font-family:"CB Display One";src:url("../fonts/copybook/cb-display-one.woff2") format("woff2");font-display:swap}
+@font-face{font-family:"College";src:url("../fonts/copybook/college.woff2") format("woff2");font-display:swap}
+@font-face{font-family:"CB Blackletter One";src:url("../fonts/copybook/cb-blackletter-one.woff2") format("woff2");font-display:swap}
+@font-face{font-family:"Courier Prime";src:url("../fonts/copybook/courier-prime.woff2") format("woff2");font-display:swap}
+@font-face{font-family:"Silkscreen";src:url("../fonts/copybook/silkscreen.woff2") format("woff2");font-display:swap}
+@font-face{font-family:"CB Stencil One";src:url("../fonts/copybook/cb-stencil-one.woff2") format("woff2");font-display:swap}
+@font-face{font-family:"CB Script One";src:url("../fonts/copybook/cb-script-one.woff2") format("woff2");font-display:swap}
+@font-face{font-family:"CB Script Two";src:url("../fonts/copybook/cb-script-two.woff2") format("woff2");font-display:swap}

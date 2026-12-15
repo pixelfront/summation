@@ -1,0 +1,5 @@
+Comfortaa
+Source file: Comfortaa-Regular.ttf
+[0] Copyright 2011 The Comfortaa Project Authors (aajohan@gmail.com), with Reserved Font Name "Comfortaa".
+[13] This Font Software is licensed under the SIL Open Font License, Version 1.1. This license is available with a FAQ at: http://scripts.sil.org/OFL
+[14] http://scripts.sil.org/OFL

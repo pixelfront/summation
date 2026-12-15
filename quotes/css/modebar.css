@@ -1,0 +1,12 @@
+/* Self-education mode bar (always loaded; the only new style while the mode is off). */
+#modeBar{position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--bg,#000);border-top:1px solid var(--line);padding:2px 12px calc(2px + env(safe-area-inset-bottom))}
+#modeBar[hidden]{display:none}
+#modeSw{display:flex;justify-content:space-between;align-items:center;width:100%;max-width:480px;margin:0 auto;min-height:44px;background:transparent;color:var(--ink);border:1px solid var(--line);font-size:12px;letter-spacing:.12em}
+#modeSw .mb-s{min-width:44px;text-align:center;padding:4px 8px;border:1px solid var(--mute);color:var(--ink);letter-spacing:.12em}
+#modeSw[aria-checked=true] .mb-s{background:var(--red);border-color:var(--red);color:#000}
+html[data-theme="light"] #modeSw[aria-checked=true] .mb-s{color:#fff}
+#modeSw:focus-visible{outline:2px solid var(--red);outline-offset:-2px}
+#modeBar .mb-on{max-width:480px;margin:2px auto 0;font-size:12px;color:var(--mute);text-align:center;line-height:1.4}
+body{padding-bottom:calc(28px + 52px + env(safe-area-inset-bottom))}
+html[data-study="1"] body{padding-bottom:calc(28px + 72px + env(safe-area-inset-bottom))}
+html:not([data-study="1"]) .study-el{display:none!important}

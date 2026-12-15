@@ -1,0 +1,379 @@
+COPY-BOOK FONTS
+
+These 12 fonts are bundled with the app and served from this site only. Each is a subset (Latin and Latin-1 plus common punctuation) converted to WOFF2.
+Subsetting is a modification. Fonts whose OFL declares a Reserved Font Name were renamed inside the font file, including the CFF name fields where the font has them.
+Picker labels are shown in the headings below.
+
+
+== Roboto Condensed (roboto-condensed.woff2) ==
+Author: The Roboto Project Authors (Christian Robertson, Google)
+Source: https://github.com/google/fonts/tree/main/ofl/robotocondensed
+Licence: SIL Open Font License 1.1 (text below)
+Note: google/fonts publishes Roboto Condensed under the SIL Open Font License 1.1, and that is the licence that applies here. The 'Apache License, Version 2.0' wording in the font's own licence field (name ID 13) is an old upstream field left unchanged.
+Family name inside the file: Roboto Condensed
+Copyright: Copyright 2011 The Roboto Project Authors (https://github.com/googlefonts/roboto-classic)
+
+== Rounded Two (based on Quicksand) (cb-rounded-two.woff2) ==
+Author: Andrew Paglinawan
+Source: https://github.com/google/fonts/tree/main/ofl/quicksand
+Licence: SIL Open Font License 1.1 (text below)
+Family name inside the file: CB Rounded Two
+Renamed inside the font file because the OFL declares a Reserved Font Name.
+Copyright: Copyright 2011 The Quicksand Project Authors (https://github.com/andrew-paglinawan/QuicksandFamily), with Reserved Font Name “Quicksand”.
+
+== Rounded (based on Comfortaa) (cb-rounded-one.woff2) ==
+Author: Johan Aakerlund
+Source: https://www.dafont.com/comfortaa.font
+Licence: SIL Open Font License 1.1 (text below)
+Family name inside the file: CB Rounded One
+Renamed inside the font file because the OFL declares a Reserved Font Name.
+Copyright: Copyright 2011 The Comfortaa Project Authors (aajohan@gmail.com), with Reserved Font Name "Comfortaa".
+Notice copied from the font file:
+Comfortaa
+Source file: Comfortaa-Regular.ttf
+[0] Copyright 2011 The Comfortaa Project Authors (aajohan@gmail.com), with Reserved Font Name "Comfortaa".
+[13] This Font Software is licensed under the SIL Open Font License, Version 1.1. This license is available with a FAQ at: http://scripts.sil.org/OFL
+[14] http://scripts.sil.org/OFL
+
+== Bebas Neue (bebas-neue.woff2) ==
+Author: Dharma Type
+Source: https://www.dafont.com/bebas-neue.font
+Licence: SIL Open Font License 1.1 (text below)
+Family name inside the file: Bebas Neue
+Copyright: Copyright © 2010 by Dharma Type.
+Notice copied from the font file:
+Bebas Neue
+Source file: BebasNeue-Regular.ttf
+[0] Copyright © 2010 by Dharma Type.
+[7] Bebas Neue is a trademark of Dharma Type.
+[13] This Font Software is licensed under the SIL Open Font License, Version 1.1. This license is available with a FAQ at: http://scripts.sil.org/OFL
+[14] http://scripts.sil.org/OFL
+
+== Display (based on Poetsen One) (cb-display-one.woff2) ==
+Author: Pablo Impallari
+Source: https://www.dafont.com/poetsen-one.font
+Licence: SIL Open Font License 1.1 (text below)
+Family name inside the file: CB Display One
+Renamed inside the font file because the OFL declares a Reserved Font Name.
+Copyright: Copyright (c) 2012, Pablo Impallari (www.impallari.com|impallari@gmail.com), Rodrigo Fuenzalida (www.rfuenzalida.com), with Reserved Font Name Poetsen.
+Notice copied from the font file:
+Poetsen One
+Source file: PoetsenOne-Regular.ttf
+[0] Copyright (c) 2012, Pablo Impallari (www.impallari.com|impallari@gmail.com), Rodrigo Fuenzalida (www.rfuenzalida.com), with Reserved Font Name Poetsen.
+[7] Poetsen is a trademark of Pablo Impallari, Rodrigo Fuenzalida.
+[13] This Font Software is licensed under the SIL Open Font License, Version 1.1. This license is available with a FAQ at: http://scripts.sil.org/OFL
+[14] http://scripts.sil.org/OFL
+
+== College (college.woff2) ==
+Author: Matthew Welch
+Source: https://www.dafont.com/college.font
+Licence: MIT licence (below)
+Family name inside the file: College
+Copyright: Copyright © 1998 by Matthew Welch. All Rights Reserved.
+Notice copied from the font file:
+College
+Source file: college.ttf
+[0] Copyright © 1998 by Matthew Welch. All Rights Reserved.
+
+== Blackletter (based on UnifrakturMaguntia) (cb-blackletter-one.woff2) ==
+Author: j. 'mach' wust, based on a font by Peter Wiegel
+Source: https://github.com/google/fonts/tree/main/ofl/unifrakturmaguntia
+Licence: SIL Open Font License 1.1 (text below)
+Family name inside the file: CB Blackletter One
+Renamed inside the font file because the OFL declares a Reserved Font Name.
+Copyright: Copyright (c) 2010, j. 'mach' wust, with Reserved Font Name UnifrakturMaguntia. Copyright (c) 2009, Peter Wiegel.
+
+== Courier Prime (courier-prime.woff2) ==
+Author: Quote-Unquote Apps (Alan Dague-Greene)
+Source: https://github.com/google/fonts/tree/main/ofl/courierprime
+Licence: SIL Open Font License 1.1 (text below)
+Family name inside the file: Courier Prime
+Copyright: Copyright 2015 The Courier Prime Project Authors (https://github.com/quoteunquoteapps/CourierPrime).
+
+== Silkscreen (silkscreen.woff2) ==
+Author: Jason Kottke
+Source: https://github.com/google/fonts/tree/main/ofl/silkscreen
+Licence: SIL Open Font License 1.1 (text below)
+Family name inside the file: Silkscreen
+Copyright: Copyright 2001 The Silkscreen Project Authors (https://github.com/googlefonts/silkscreen)
+
+== Stencil (based on Stardos Stencil) (cb-stencil-one.woff2) ==
+Author: Vernon Adams
+Source: https://github.com/google/fonts/tree/main/ofl/stardosstencil
+Licence: SIL Open Font License 1.1 (text below)
+Family name inside the file: CB Stencil One
+Renamed inside the font file because the OFL declares a Reserved Font Name.
+Copyright: Copyright (c) 2011 by vernon adams (vern@newtypography.co.uk), with Reserved Font Names "Stardos" and "Stardos Stencil".
+
+== Script (based on Lobster) (cb-script-one.woff2) ==
+Author: Pablo Impallari
+Source: https://www.dafont.com/lobster.font
+Licence: SIL Open Font License 1.1 (text below)
+Family name inside the file: CB Script One
+Renamed inside the font file because the OFL declares a Reserved Font Name.
+Copyright: Copyright (c) 2010 by Pablo Impallari. www.impallari.com. All rights reserved.
+Notice copied from the font file:
+Lobster
+Source file: Lobster 1.4.otf
+[0] Copyright (c) 2010 by Pablo Impallari. www.impallari.com. All rights reserved.
+[7] Lobster 1.4 is a trademark of Pablo Impallari. www.impallari.com.
+[13] Copyright (c) 2010, Pablo Impallari (www.impallari.com|impallari@gmail.com),
+with Reserved Font Name Lobster.
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is available with a FAQ at: http://scripts.sil.org/OFL
+[14] http://scripts.sil.org/OFL
+
+== Script Two (based on Pacifico) (cb-script-two.woff2) ==
+Author: Vernon Adams
+Source: https://www.dafont.com/pacifico.font
+Licence: SIL Open Font License 1.1 (text below)
+Family name inside the file: CB Script Two
+Renamed inside the font file because the OFL declares a Reserved Font Name.
+Copyright: Copyright (c) 2011, Vernon Adams (vern@newtypography.co.uk), with Reserved Font Name Pacifico.
+Notice copied from the font file:
+Pacifico
+Source file: Pacifico.ttf
+[0] Copyright (c) 2011 by Vernon Adams. All rights reserved.
+[7] Pacifico Regular is a trademark of Vernon Adams.
+[13] SIL Open Font License, Version 1.1
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is available with a FAQ at: http://scripts.sil.org/OFL
+[14] http://scripts.sil.org/OFL
+
+========================================================================
+SIL OPEN FONT LICENSE Version 1.1 (all OFL fonts above)
+========================================================================
+-----------------------------------------------------------
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+-----------------------------------------------------------
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded, 
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+"Font Software" refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+"Reserved Font Name" refers to any names specified as such after the
+copyright statement(s).
+
+"Original Version" refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+"Modified Version" refers to any derivative made by adding to, deleting,
+or substituting -- in part or in whole -- any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+"Author" refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION & CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.
+
+========================================================================
+Comfortaa: FONTLOG
+========================================================================
+FONTLOG for Comfortaa:
+This file provides detailed information on the Comfortaa Font Software.
+This information should be distributed along with the Comfortaa fonts and any derivative works.
+
+
+
+
+
+
+
+	Font Information / Notes from the Author:
+
+Read me V1.6 - 26/12 - 2011
+
+Thank you for downloading Comfortaa!
+
+If you like Comfortaa and use it, you are very welcome to leave a donation!
+Making fonts is much work and even a very small amount of money will be highly appreciated,
+encouraging me to keep making fonts available free of charge.  
+To make a donation, use the link "donate" included in the comfortaa folder.
+
+(Note that it is entirely up to you if you want to leave a donation, and not doing so should by no means ethically stop you from using Comfortaa)
+
+
+To install:
+
+Windows:
+Copy the font files to C:\windows\fonts
+
+Mac:
+Put the files into /Library/Fonts (for all users),
+or into /Users/Your_username/Library/Fonts (for you only).
+
+Linux:
+Copy the font files to fonts:// in the File manager
+
+
+I hope you will enjoy using it.
+
+
+Brief copyright information:
+
+Comfortaa is free for personal/noncommercial use, AND commercial use.
+
+Comfortaa is licensed under the SIL Open Font License, Version 1.1.
+http://scripts.sil.org/OFL
+This is the standard license of open source fonts and has very few restrictions. Read the "OFL" file included in the Comfortaa folder for detailed information on the license.  
+
+If you still have questions or comments, you are more than welcome to write to my email: aajohan@gmail.com
+
+
+
+
+
+
+
+	ChangeLog:
+Please list both major and minor changes made to Comfortaa here (in case of derivative works) - most recent first.
+
+January 2017
+- Version 3.001
+- Comfortaa has been improved as part of the Google Font Improvements Project
+- Smaller and major changes to all characters
+- Added support for Vietnamese 
+
+8. May 2013
+- Version 2.004 2013
+- Corrected problems with Cyrillic kerning
+- Small correction to uppercase "S"
+
+8. August 2012
+- Version 2.003 2012
+- Corrected the "upside down questionmark" which was facing the wrong direction.
+
+2. January 2012
+- Version 2.002 2012
+- Fixes an issue with the font naming that could result in diffuculty when installing or using.
+
+26. December 2011
+- Version 2.001 2011
+- basic hinting added (not included in v2.000)
+- small increase of the space width.
+
+29. July 2011
+- Version 2.000 2011
+- All characters redone at a higher quality. Some characters have changed more than others, e.g. s and A.
+- Spacing rethought, as well as kerning
+- This version is released to the google web fonts service only.
+
+6. December 2010
+- Changed filenames to included dashes "-" instead of spaces.
+- Changed name of "Comfortaa thin" to "Comfortaa-light"
+- Changed the font weight info of Comfortaa-light from 250 to 300
+- Made changes to Fontlog.txt (Included the readme file in the fontlog file)
+
+30. November 2010
+- Corrected "cyrillic small letter yi" and "dotless i" (version 1.004 2010)  
+
+20. July 2010
+- Comfortaa released under a new license:  SIL Open Font License, Version 1.1.
+
+22. June 2009
+- Cyrillic character set added
+- Minor changes made to kerning
+
+4. Decemeber 2008
+- Initial release of font family "Comfortaa"
+
+
+
+
+
+
+
+	Acknowledgements
+If you make modifications be sure to add your name (N), email (E), web-address (W) and description (D). This list is sorted by last name in alphabetical order.
+
+N: Johan Aakerlund
+E: aajohan@gmail.com
+W: aajohan.deviantart.com/
+D: Designer/creator of Comfortaa
+
+========================================================================
+College: MIT licence
+========================================================================
+Copyright (C) 1998 by Matthew Welch
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of
+this font software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights to
+use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies
+of the Software, and to permit persons to whom the Software is furnished to do
+so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.
