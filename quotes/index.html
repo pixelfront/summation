@@ -3,7 +3,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#000000">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'self'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: blob: https://api.openverse.org https://upload.wikimedia.org; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'self' https://api.openverse.org https://commons.wikimedia.org; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <title>Quote Deck v2</title>
 <script src="js/theme.js"></script>
 <script src="js/study/head.js"></script>
@@ -21,7 +21,7 @@
 <link rel="stylesheet" href="css/cases.css">
 <link rel="stylesheet" href="css/packs.css">
 <link rel="stylesheet" href="css/themes.css">
-<link rel="stylesheet" href="css/modebar.css">
+<link rel="stylesheet" href="css/setmode.css">
 </head><body>
 <header class="top"><span class="crumbs"><b>QUOTE DECK v2</b> · <span id="crumb">CARD BOX</span></span><span class="topbtns"><button type="button" id="setBtn" aria-expanded="false" aria-controls="setView">SET</button><button type="button" id="mute" aria-pressed="false">SND</button></span></header>
 <section id="setView" class="ctl setv" hidden aria-labelledby="setH"><h2 id="setH">SETTINGS</h2>

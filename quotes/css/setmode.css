@@ -1,0 +1,10 @@
+/* Copy-book switch in SET (always loaded; the only new style while the mode is off). */
+html:not([data-study="1"]) .study-el{display:none!important}
+#expSec{display:grid;gap:8px;margin-top:6px;padding-top:12px;border-top:1px solid var(--line)}
+#expSec h2{margin:0}
+#modeSw{min-height:48px}
+#modeSw[aria-checked="true"]{border-color:var(--red);color:var(--red)}
+#modeSw[aria-checked="true"] .mu-st{background:var(--red);color:#000;border-color:var(--red)}
+html[data-theme="light"] #modeSw[aria-checked="true"] .mu-st{color:#fff}
+html[data-theme="blueprint"] #modeSw[aria-checked="true"]{color:#ff8a8a;border-color:#ff8a8a}
+html[data-theme="blueprint"] #modeSw[aria-checked="true"] .mu-st{background:#ff8a8a;border-color:#ff8a8a}
