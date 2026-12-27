@@ -191,3 +191,5 @@ html[data-theme="blueprint"] .ex-lt b,html[data-theme="blueprint"] .ex-bl b,html
 .qd-in{font-style:normal;font-family:var(--mono);color:var(--red)}
 .qd-bar{position:sticky;bottom:0;background:var(--bg);padding:8px 0 calc(12px + env(safe-area-inset-bottom));border-top:1px solid var(--line);z-index:2}
 .qd-bar button{width:100%;min-height:48px}
+
+.nb-th{float:right;width:28px;height:39px;object-fit:cover;border:1px solid currentColor;margin:0 0 2px 8px}

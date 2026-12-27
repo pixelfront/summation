@@ -54,7 +54,8 @@
 </div>
 <p class="hint" id="hint">Tap or flick up on the box to open it. Swipe the fan to turn it. A quick tap flips the card you touched. Open reads it. In Pickup, drag cards around. Scrub sideways on the box to shuffle. <span id="deckCount"></span></p>
 <p class="hint" id="empty" hidden>The box is empty.</p>
-<div class="ctlrow"><button type="button" id="toggle" class="pri" aria-controls="cards">Open box</button><button type="button" id="shuffle">Shuffle</button><button type="button" id="prev" aria-label="Previous card">&#9664;</button><button type="button" id="next" aria-label="Next card">&#9654;</button><button type="button" id="receive">Receive</button><button type="button" id="make">New card</button><button type="button" id="packs" class="pri">Packs</button><button type="button" id="guess">Guess</button><button type="button" id="restore" hidden>Restore deck</button></div>
+<div class="ctlrow"><button type="button" id="toggle" class="pri" aria-controls="cards">Open box</button><button type="button" id="shuffle">Shuffle</button><button type="button" id="prev" aria-label="Previous card">&#9664;</button><button type="button" id="next" aria-label="Next card">&#9654;</button><button type="button" id="receive">Receive</button><button type="button" id="make">New card</button><button type="button" id="packs" class="pri">Packs</button><button type="button" id="guess">Guess</button><button type="button" id="fillPortraits">Fill missing portraits</button><button type="button" id="restore" hidden>Restore deck</button></div>
+<section id="qdFillBox" class="ctl" hidden aria-labelledby="qdFillH"><h2 id="qdFillH">FILL MISSING PORTRAITS</h2><p class="note" id="qdFillNotice"></p><div class="row"><button type="button" id="qdFillGo" class="pri">Run</button><button type="button" id="qdFillUndo" hidden>Undo all</button><button type="button" id="qdFillClose">Close</button></div><p class="note" id="qdFillMsg" aria-live="polite"></p><ul id="qdFillList" class="qd-fill-list" hidden></ul><div class="row" id="qdFillApplyRow" hidden><button type="button" id="qdFillApply" class="pri">Apply checked</button></div></section>
 <section class="statbox" id="statBox" aria-label="Counts on this phone"></section>
 <div class="skinbar" id="skinbar" role="radiogroup" aria-label="Box style"><span class="lbl" aria-hidden="true">BOX</span><button type="button" role="radio" data-skin="terminal" aria-checked="true">TERMINAL</button><button type="button" role="radio" data-skin="crate" aria-checked="false">CRATE</button><button type="button" role="radio" data-skin="cassette" aria-checked="false">CASSETTE</button></div>
 <section id="pick" class="ctl" hidden aria-labelledby="pickH"><h2 id="pickH">PICKED</h2><p id="pickTxt"></p><p class="pickmeta" id="pickMeta"></p>
@@ -70,7 +71,8 @@
  <div class="row"><button type="button" id="spin">Flick spin</button><button type="button" id="motion">Use phone tilt</button></div>
  <label class="chk"><input type="checkbox" id="snapBack">Snap back flat when I let go</label>
  <label class="chk"><input type="checkbox" id="holo">Holo foil</label>
- <div class="row"><button type="button" id="export" class="pri">Export PNG</button><button type="button" id="exportGif">Export rotating GIF</button><button type="button" id="exportApng">Export HD APNG</button><button type="button" id="reforge">Reforge</button><p class="note" id="cardNoSend" hidden>Sample cards stay in every box, so they can't be sent. Make your own card (New card) to send one by QR.</p><button type="button" id="cardSend">Send by QR</button><button type="button" id="cardBurn" class="burnbtn">Burn card</button><button type="button" id="reforgeUndo" hidden>Undo reforge</button></div>
+ <div class="row"><button type="button" id="export" class="pri">Export PNG</button><button type="button" id="exportGif">Export rotating GIF</button><button type="button" id="exportApng">Export HD APNG</button><button type="button" id="reforge">Reforge</button><button type="button" id="rfTop">Use top portrait</button><button type="button" id="rfNone">No portrait</button><button type="button" id="rfTopUndo" hidden>Undo portrait</button><p class="note" id="cardNoSend" hidden>Sample cards stay in every box, so they can't be sent. Make your own card (New card) to send one by QR.</p><button type="button" id="cardSend">Send by QR</button><button type="button" id="cardBurn" class="burnbtn">Burn card</button><button type="button" id="reforgeUndo" hidden>Undo reforge</button></div>
+ <div id="rfTopAsk" class="ctl" role="group" aria-labelledby="rfTopAskT" hidden><p class="note" id="rfTopAskT"></p><div class="row"><button type="button" id="rfTopGo" class="pri">Search Wikimedia</button><button type="button" id="rfTopNo">Cancel</button></div></div>
  <p class="note">Keys: arrows spin, Q and E twist, Enter flips, 0 straightens. A saved PNG, GIF, or animated PNG fits the whole quote on the back, because those files cannot scroll. On screen, a very long quote can still scroll. Rotating export is a GIF or an animated PNG (APNG).</p>
 </div>
 <section id="exp" class="ctl exp" hidden aria-labelledby="expH"><h2 id="expH">EXPORT</h2>
@@ -127,7 +129,7 @@
  <div class="row"><button type="button" id="mkFlip">Show back</button><button type="button" id="mkAdd" class="pri" disabled>Add to box</button></div>
  <p class="mk-stats" id="auStats">Loading writer list…</p>
  <details class="mk-set"><summary>Settings</summary><label class="chk"><input type="checkbox" id="setTrot">Show writers labelled (Trotskyite) in the writer list</label><p class="note">Off by default. Saved on this device only.</p></details>
- <p class="mk-credit">Writer list and most portraits: Marxists Internet Archive (marxists.org), public domain as far as MIA knows; credit MIA. Where MIA had none, a free-licensed photo from Wikimedia Commons is bundled and credited on the writer and on the card back (author and licence). All photos ship with the page; nothing is looked up online. Writers with no usable photo get the wireframe bust. Cards you make are saved in this browser on this device only; nothing is uploaded.</p>
+ <p class="mk-credit">Writer list and most portraits: Marxists Internet Archive (marxists.org), public domain as far as MIA knows; credit MIA. Where MIA had none, a free-licensed photo from Wikimedia Commons is bundled and credited on the writer and on the card back (author and licence). All photos ship with the page; nothing is looked up online. If you type a known writer's name instead of picking from the list, the card gets that writer's bundled portrait. Writers with no bundled portrait get the wireframe bust unless you add an image. Cards you make are saved in this browser on this device only; nothing is uploaded.</p>
 </div></main>
 <section id="sendView" hidden aria-labelledby="sendH"><div class="send-wrap">
 <div class="vhead"><h2 id="sendH">SEND BY QR · ONE COPY</h2><button type="button" id="sendClose">Cancel</button></div>
@@ -217,6 +219,7 @@
 <script src="js/cases.js"></script>
 <script src="js/foil.js"></script>
 <script src="js/pool.js"></script>
+<script src="js/portraits.js"></script>
 <script src="js/packs.js"></script>
 <script src="js/reforge.js"></script>
 <script src="js/study/mode.js"></script>

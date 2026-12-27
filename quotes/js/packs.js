@@ -82,7 +82,7 @@ async function tear(){if(!cur||cur.torn||opening)return;opening=true;cur.torn=tr
  if(window.SFX&&!SFX.muted)try{(SFX.tear||SFX.click)()}catch(_){}
  if((cur.tear||0)<.98)await playTear();else if(!RM.matches){const t1=performance.now();await new Promise(res=>{const step=t=>{cur.curl=Math.min(1,(t-t1)/460);if(cur.curl<1)requestAnimationFrame(step);else res()};requestAnimationFrame(step)})}
  const es=pool(a);if(!es.length){$('#pkNote').textContent='This pack is empty.';return}
- let photos=[];try{await POOL.load();photos=POOL.take(a.user?'':a.id,es.length)}catch(_){}
+ let photos=[];try{await POOL.load();let pa=a.user?'':a.id;if(a.user&&window.PORTRAITS){const pm=PORTRAITS.matchAuthor(a.who);if(pm){if(pm.pack)pa=pm.pack;else if(pm.hasCat&&pm.authorId&&!a.photo)a.photo=pm.authorId}}photos=POOL.take(pa,es.length)}catch(_){}
  const s=STORE.get();let no=nextNo();const cards=es.map((e,i)=>mkCard(a,e,no++,photos[i]));
  const rank=d=>d.rar==='h'?2:d.rar==='g'?1:0;cards.sort((x,y)=>rank(x)-rank(y)); // rares last
  s.made=(s.made||[]).concat(cards);STORE.set(s);if(window.STATS){if(a.user)cards.forEach(c=>STATS.made(c.id));STATS.pack(cards[0].id)}

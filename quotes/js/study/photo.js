@@ -35,7 +35,7 @@ async function fromURL(url){if(!allowed(url))throw new Error('That image is not 
 const cache=new Map();
 async function load(id){if(!id)return null;if(cache.has(id))return cache.get(id);const rec=await SDB.getPhoto(id);if(!rec||!rec.bytes)return null;
  const src=await decodeBlob(new Blob([rec.bytes],{type:'image/jpeg'}));const{w,h}=dims(src),cv=d.createElement('canvas');cv.width=w;cv.height=h;cv.getContext('2d').drawImage(src,0,0);if(src.close)src.close();cache.set(id,cv);return cv}
-async function prepare(notes){await Promise.all(notes.filter(n=>n&&n.imageId&&n.photo).map(n=>load(n.imageId).catch(()=>null)))}
+async function prepare(notes){const tasks=[];const seen=new Set();for(const n of (notes||[])){if(!n)continue;if(n.imageId&&n.photo){if(!seen.has(n.imageId)){seen.add(n.imageId);tasks.push(load(n.imageId).catch(()=>null))}}else if(window.PORTRAITS){const r=PORTRAITS.resolveForNote(n);if(r&&r.bp&&!seen.has(r.bp)){seen.add(r.bp);tasks.push(loadBundled(r.bp).catch(()=>null))}}}await Promise.all(tasks)}
 const get=id=>cache.get(id)||null;
 function remember(id,cv){cache.set(id,cv)}
 async function save(m){await SDB.putPhoto({id:m.id,bytes:m.bytes});remember(m.id,m.canvas);let warn='';try{if(await SDB.photoBytes()>SOFT)warn='Photos now take more than 50 MB on this phone.'}catch(_){}return warn}
@@ -103,4 +103,17 @@ function lab(o){const src=o.src,{w:sw,h:sh}=dims(src);let ph=Object.assign({},DE
   const up=e=>{pts.delete(e.pointerId);if(pts.size<2)d0=0;segs()};cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
   $('#plUse').addEventListener('click',()=>{const out=Object.assign({},ph);if(credit)out.credit=credit;o.onDone(out);api.close('used')});$('#plCancel').addEventListener('click',()=>api.close('cancel'));
   segs();draw()},initial:b=>b.querySelector('#plUse')})}
-return{MAXIN,boxSize,fillCrop,fromFile,fromURL,allowed,master,load,prepare,get,remember,save,renderBox,lab,DEF,PRESET}})();
+
+async function loadBundled(bp){
+  if(!bp||bp==='none')return null;
+  if(cache.has(bp))return cache.get(bp);
+  const url=window.PORTRAITS?PORTRAITS.urlForBp(bp):'';
+  if(!url)return null;
+  const im=await imgFrom(url,false);
+  const{w,h}=dims(im);if(!w||!h)return null;
+  const cv=d.createElement('canvas');cv.width=w;cv.height=h;
+  const c=cv.getContext('2d',{willReadFrequently:true});
+  c.fillStyle='#fff';c.fillRect(0,0,w,h);c.drawImage(im,0,0,w,h);
+  cache.set(bp,cv);return cv;
+}
+return{loadBundled,MAXIN,boxSize,fillCrop,fromFile,fromURL,allowed,master,load,prepare,get,remember,save,renderBox,lab,DEF,PRESET}})();

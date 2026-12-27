@@ -116,14 +116,15 @@ function render(pg,s,cv,upright){const{p,g}=pg;const it=(pg.seq&&pg.seq[s])||{si
  ctx.putImageData(im,0,0);toBW(ctx,g.W,g.H);cutMarks(ctx,g,p);return cv}
 // ---- photos on cards (design v1b section 4) ----
 const MONO='ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace';
-const hasPhoto=n=>!!(n&&n.imageId&&n.photo);
-const photoFront=n=>hasPhoto(n)&&n.photo.side==='front';
+function effPhoto(n){if(!n)return null;if(n.imageId&&n.photo)return{key:n.imageId,photo:n.photo,credit:n.photo.credit||null,bpCredit:''};const r=window.PORTRAITS?PORTRAITS.resolveForNote(n):null;if(!r)return null;const base=window.CBPHOTO?CBPHOTO.DEF:{side:'back',crop:null,method:'atkinson',threshold:128,brightness:0,contrast:15,gamma:1,sharpen:20,preset:'portrait'};const ph=Object.assign({},base,n.photo||{},{bp:r.bp});return{key:r.bp,photo:ph,credit:null,bpCredit:r.credit||''}}
+const hasPhoto=n=>!!effPhoto(n);
+const photoFront=n=>{const ep=effPhoto(n);return !!(ep&&ep.photo.side==='front')};
 // front with photo: photo column on the right (2-up 280 wide, 1-up 300 wide, 12 px gap at 203 dpi); text column takes the rest; bottom 32 px keep the source and ID line
 function frontGeo(g,p,box,n){const k=g.dpi/203,cw=Math.round((p.layout==='1up'?300:280)*k),gap=Math.round(12*k),idW=p.printIds&&n&&n.zid?Math.round(70*k):0;
  return{text:{x:box.x,y:box.y,w:box.w-cw-gap,h:box.h,idW},photo:{x:box.x+box.w-cw,y:box.y,w:cw,h:box.h-Math.round(32*k)}}}
 const pcache=new Map();
-function photoPx(n,w,h){const src=window.CBPHOTO&&CBPHOTO.get(n.imageId);if(!src)return null;const key=n.imageId+'|'+w+'x'+h+'|'+JSON.stringify(n.photo);
- if(pcache.has(key))return pcache.get(key);const r=CBPHOTO.renderBox(src,n.photo,w,h).canvas;pcache.set(key,r);if(pcache.size>24)pcache.delete(pcache.keys().next().value);return r}
+function photoPx(n,w,h){const ep=effPhoto(n);if(!ep)return null;const src=window.CBPHOTO&&CBPHOTO.get(ep.key);if(!src)return null;const key=ep.key+'|'+w+'x'+h+'|'+JSON.stringify(ep.photo);
+ if(pcache.has(key))return pcache.get(key);const r=CBPHOTO.renderBox(src,ep.photo,w,h).canvas;pcache.set(key,r);if(pcache.size>24)pcache.delete(pcache.keys().next().value);return r}
 function drawPhoto(ctx,n,r){const x=Math.round(r.x),y=Math.round(r.y),w=Math.round(r.w),h=Math.round(r.h),pc=photoPx(n,w,h);
  if(pc){ctx.drawImage(pc,x,y);return}ctx.strokeStyle='#000';ctx.lineWidth=2;ctx.setLineDash([6,6]);ctx.strokeRect(x+1,y+1,w-2,h-2);ctx.setLineDash([]);
  ctx.fillStyle='#000';ctx.font='700 '+Math.round(h/12)+'px '+MONO;ctx.textAlign='center';ctx.fillText('PHOTO',x+w/2,y+h/2);ctx.textAlign='left'}
@@ -143,9 +144,9 @@ function drawBack(ctx,n,cell,p,g,all){const k=g.dpi/203,box=textBox(g,p,cell),fp
  ctx.font='700 '+fpx.toFixed(2)+'px '+MONO;ctx.textAlign='left';const lt=fitLine(ctx,left,box.w*0.62);ctx.fillText(lt,box.x,ty);
  ctx.font='400 '+fpx.toFixed(2)+'px '+MONO;ctx.textAlign='right';if(right)ctx.fillText(fitLine(ctx,right,box.w-ctx.measureText(lt+'  ').width),box.x+box.w,ty);ctx.textAlign='left';
  let y=box.y+Math.round(32*k);
- if(hasPhoto(n)&&n.photo.side==='back'){const pw=Math.round((g.land?700:p.layout==='1up'?780:560)*k),ph=Math.round((g.land?500:p.layout==='1up'?560:400)*k),px=cell.x+Math.round((cell.w-pw)/2),py=cell.y+Math.round(48*k)+(box.y-cell.y-Math.round(16*k));
+ const epB=effPhoto(n);if(epB&&epB.photo.side==='back'){const pw=Math.round((g.land?700:p.layout==='1up'?780:560)*k),ph=Math.round((g.land?500:p.layout==='1up'?560:400)*k),px=cell.x+Math.round((cell.w-pw)/2),py=cell.y+Math.round(48*k)+(box.y-cell.y-Math.round(16*k));
   drawPhoto(ctx,n,{x:px,y:py,w:pw,h:ph});y=py+ph+Math.round(8*k);
-  if(p.printIds&&n.photo.credit){const cp=4.5*g.dpi/72;ctx.font='400 '+cp.toFixed(2)+'px '+MONO;ctx.fillText(printCredit(ctx,n.photo.credit,box.w),box.x,y+cp*0.8);y+=Math.round(cp*1.3)}}
+  if(p.printIds&&(epB.credit||epB.bpCredit)){const cp=4.5*g.dpi/72;ctx.font='400 '+cp.toFixed(2)+'px '+MONO;const ct=epB.credit?printCredit(ctx,epB.credit,box.w):fitLine(ctx,epB.bpCredit,box.w);ctx.fillText(ct,box.x,y+cp*0.8);y+=Math.round(cp*1.3)}}
  const lines=backText(n,all,p);if(!lines.length)return;const sfp=p.srcSize*g.dpi/72,lh=sfp*1.2,bottom=box.y+box.h;ctx.font=fontStr(F,400,sfp);
  const wr=[];lines.forEach(t=>wrap(ctx,t,box.w,sfp,0,1).lines.forEach(l=>wr.push(l.words.join(' '))));let yy=y+sfp*0.9;
  for(let i=0;i<wr.length;i++){if(yy>bottom)break;const last=yy+lh>bottom&&i<wr.length-1;ctx.fillText(last?fitLine(ctx,wr[i]+' \u2026',box.w):wr[i],box.x,yy);yy+=lh}}

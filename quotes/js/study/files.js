@@ -20,7 +20,7 @@ function photo(v){if(!v||typeof v!=='object')return null;let crop=null;
  if(v.crop&&typeof v.crop==='object'){const c={x:num(v.crop.x,0,1,0),y:num(v.crop.y,0,1,0),w:num(v.crop.w,0.01,1,1),h:num(v.crop.h,0.01,1,1)};c.w=Math.min(c.w,1-c.x);c.h=Math.min(c.h,1-c.y);crop=c}
  const o={side:v.side==='front'?'front':'back',crop,method:METHODS.includes(v.method)?v.method:'atkinson',threshold:Math.round(num(v.threshold,0,255,128)),
   brightness:Math.round(num(v.brightness,-50,50,0)),contrast:Math.round(num(v.contrast,-50,50,15)),gamma:+num(v.gamma,0.5,2,1).toFixed(2),sharpen:Math.round(num(v.sharpen,0,100,20)),
-  preset:PRESETS.includes(v.preset)?v.preset:'portrait'};const c=credit(v.credit);if(c)o.credit=c;return o}
+  preset:PRESETS.includes(v.preset)?v.preset:'portrait'};const c=credit(v.credit);if(c)o.credit=c;const bp=typeof v.bp==='string'&&(v.bp==='none'||/^(p:[a-z0-9-]{1,40}|a:[a-z0-9_-]{1,60})$/i.test(v.bp))?v.bp:'';if(bp)o.bp=bp;return o}
 function links(v){if(!Array.isArray(v))return[];const out=[],seen=new Set();
  for(const x of v){let l=null;if(typeof x==='string'&&IDRE.test(x))l={to:x,rel:'see'};
   else if(x&&typeof x==='object'){const rel=RELS.includes(x.rel)?x.rel:'see';if(typeof x.to==='string'&&IDRE.test(x.to))l={to:x.to,rel};else if(CBZID.valid(x.miss))l={to:'',miss:x.miss,rel}}
@@ -32,7 +32,7 @@ function note(v,full){if(!v||typeof v!=='object')return null;const id=str(v.id,6
   author:str(v.author,200),work:str(v.work,300),loc:str(v.loc,60),year:str(v.year,12),dateRead:/^\d{4}-\d{2}-\d{2}$/.test(v.dateRead)?v.dateRead:'',
   edition:str(v.edition,300),tags:Array.isArray(v.tags)?v.tags.filter(t=>typeof t==='string'&&t.trim()).map(t=>t.trim().slice(0,40)).slice(0,20):[],
   mine:str(v.mine,4000),agree:AGREE.includes(v.agree)?v.agree:'',why:str(v.why,4000),question:str(v.question,4000),back:back(v.back),published:str(v.published,40)};
- if(full){o.orgNotes=str(v.orgNotes,1000);o.raw=str(v.raw,40000);o.links=links(v.links);o.imageId=/^[A-Za-z0-9_-]{4,64}$/.test(v.imageId||'')?v.imageId:'';o.photo=o.imageId?photo(v.photo):null;
+ if(full){o.orgNotes=str(v.orgNotes,1000);o.raw=str(v.raw,40000);o.links=links(v.links);o.imageId=/^[A-Za-z0-9_-]{4,64}$/.test(v.imageId||'')?v.imageId:'';const ph_=photo(v.photo);o.photo=o.imageId?ph_:(ph_&&ph_.bp?ph_:null);
   if(!o.photo&&v.photo&&v.photo.credit){const c=credit(v.photo.credit);if(c)o.photo=null}o.made=str(v.made,25);o.edited=str(v.edited,25)}
  return o}
 const byNo=(a,b)=>(a.no-b.no)||(a.id<b.id?-1:1);

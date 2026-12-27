@@ -29,7 +29,7 @@ const STORE=(()=>{
  // queue one write transaction; failures are logged, the in-memory state stays authoritative for this session
  function tx(fn){if(!db)return q;q=q.then(()=>{const t=db.transaction(STORES,'readwrite');fn(t);return done(t)}).catch(e=>console.warn('STORE write failed',e));return q}
  const FIELDS=['id','no','who','sh','q','src','notes','holo','trot','author','pc','photo','recv','rar','pk'];
- function okPhoto(p){return typeof p==='string'&&(/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(p)||/^a:[a-z0-9_-]{1,60}$/i.test(p)||/^p:[a-z0-9-]{1,40}$/i.test(p))}
+ function okPhoto(p){return typeof p==='string'&&(p==='none'||/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(p)||/^a:[a-z0-9_-]{1,60}$/i.test(p)||/^p:[a-z0-9-]{1,40}$/i.test(p))}
  function clean(c){const o={};for(const k of FIELDS)if(c[k]!=null)o[k]=c[k];if(o.photo&&!okPhoto(o.photo)){o.photo='';o.pc=''}return o}
  function putCard(t,c,kind){c=clean(c);if(!seqOf.has(c.id))seqOf.set(c.id,++seq);const rec=Object.assign({},c,{kind,seq:seqOf.get(c.id)});
   if(typeof rec.photo==='string'&&rec.photo.startsWith('data:')){const b=dataToBlob(rec.photo);if(b){t.objectStore('photos').put({id:c.id,blob:b});rec.photo='idb'}}
@@ -46,8 +46,9 @@ const STORE=(()=>{
    if(c.photo==='idb')c.photo=ph[c.id]||'';Object.assign(c,clean(c));for(const k of Object.keys(c))if(!FIELDS.includes(k))delete c[k];(r.kind==='received'?out.received:out.made).push(c)}
   // keep anything made before the DB finished opening
   for(const c of s.made)if(!out.made.some(x=>x.id===c.id))out.made.push(c);
-  const own=Object.fromEntries(await Promise.all((reforges||[]).map(async p=>[p.id,await blobToData(p.blob)])));
-  const stamp=c=>{if(own[c.id]){c.photo=own[c.id];c.pc='Photo: own image'}};
+  const own=Object.fromEntries(await Promise.all((reforges||[]).map(async p=>[p.id,{data:await blobToData(p.blob),pc:typeof p.pc==='string'?p.pc.slice(0,300):''}])));
+  // A reforge record may carry the picture's credit (e.g. a Wikimedia portrait from Use top portrait / Fill missing portraits). Without one it is the user's own image.
+  const stamp=c=>{const o=own[c.id];if(o){c.photo=o.data;c.pc=o.pc||'Photo: own image'}};
   out.made.forEach(stamp);out.received.forEach(stamp);SAMPLE_DECK.forEach(stamp);
   s={burned:[...new Set(burned.concat(s.burned))],received:out.received,made:out.made};
   if(stale.length)tx(t=>stale.forEach(id=>wipe(t,id))); // a card record next to its tombstone should not exist; clean up
@@ -80,7 +81,7 @@ const STORE=(()=>{
   // wipeAll(): clear every store (not wired to UI; for tests / a future "erase all" setting)
   wipeAll(){s={burned:[],received:[],made:[]};return tx(t=>STORES.forEach(n=>t.objectStore(n).clear()))},
   // Reforge keeps a card's own JPEG here, including sample cards that have no cards-store row.
-  saveReforge(id,blob){return tx(t=>t.objectStore('reforges').put({id,blob}))},
+  saveReforge(id,blob,pc){const rec={id,blob};if(typeof pc==='string'&&pc.trim())rec.pc=pc.trim().slice(0,300);return tx(t=>t.objectStore('reforges').put(rec))},
   dropReforge(id){return tx(t=>t.objectStore('reforges').delete(id))}};
  api.ready=load().then(st=>{api.persistent=true;return st}).catch(e=>{console.warn('IndexedDB unavailable, cards stay in memory this session:',e&&e.message);db=null;return copy()});
  return api})();

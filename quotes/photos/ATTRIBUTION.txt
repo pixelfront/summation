@@ -1,0 +1,182 @@
+Quote Deck — Pack Portrait Attribution & Provenance
+Updated: 2026-12-27
+All bundled pack portraits are 500x700 JPEGs with APP0 only (no EXIF, GPS, XMP, or IPTC).
+
+- marx-1861 (Karl Marx): Photo: Richard Beard, May 1861, public domain, via Wikimedia Commons
+  Source: https://commons.wikimedia.org/wiki/File:Karl_Marx,_May_1861.jpg
+  Licence: Public domain (PD-old-70)
+- marx-1875 (Karl Marx): Photo: John Jabez Edwin Mayall, before 24 August 1875, public domain, via Wikimedia Commons
+  Source: https://commons.wikimedia.org/wiki/File:Karl_Marx_001.jpg
+  Licence: Public domain (PD/1923|1901)
+  Note: Commons template on the file is {{PD/1923|1901}} (author death year 1901 on that template). The file names photographer John Jabez Edwin Mayall and dates the sitting before 24 August 1875. An earlier note in this manifest called the template generic {{PD}}; that was an incomplete read of {{PD/1923|1901}}. Privacy review: not blocking.
+- marx-1882 (Karl Marx): Photo: New York Public Library, CC0, via Wikimedia Commons
+  Source: https://commons.wikimedia.org/wiki/File:An_Interesting_Photograph_of_Karl_Marx.jpg
+  Licence: CC0 (cc-zero)
+  Note: Bundled JPEG is the portrait oval from that clipping, not the surrounding article text.
+- engels-1840s (Frederick Engels): Photo: unknown photographer, between 1840 and 1859, public domain, via Wikimedia Commons
+  Source: https://commons.wikimedia.org/wiki/File:Friedrich_Engels-1840-cropped.jpg
+  Licence: Public domain (PD-old)
+  Note: The filename says cropped. This is one photograph, not an extra crop of another pool image.
+- engels-1860 (Frederick Engels): Photo: Amsler & Ruthardt, circa 1860, public domain, via Wikimedia Commons
+  Source: https://commons.wikimedia.org/wiki/File:Friedrich_Engels,_c._1860.jpg
+  Licence: Public domain (PD-scan)
+  Note: Tag on the file is PD-scan, whose default underlying-work tag is PD-old. The file dates the photograph circa 1860.
+- engels-1877 (Frederick Engels): Photo: William Hall, May 1877, public domain, via Wikimedia Commons
+  Source: https://commons.wikimedia.org/wiki/File:Friedrich_Engels_portrait.jpg
+  Licence: Public domain (PD-old-auto-expired)
+- engels-1888 (Frederick Engels): Photo: W. E. Debenham, 1888, public domain, via Wikimedia Commons
+  Source: https://commons.wikimedia.org/wiki/File:Friedrich_Engels_1888-2.2.1.jpg
+  Licence: Public domain (PD-Art)
+  Note: Different frame from the 1891 Debenham head-and-shoulders portrait. The photographer mount line was left out of this crop; it is still the same 1888 photograph.
+- engels-1891 (Frederick Engels): Photo: William Elliott Debenham, 1891, public domain, via Wikimedia Commons
+  Source: https://commons.wikimedia.org/wiki/File:Friedrich_Engels_(1891).jpg
+  Licence: Public domain (PD-old-70)
+- lenin-1897 (V. I. Lenin): Photo: Photostudio Wesenberg, February 1897, public domain, via Wikimedia Commons
+  Source: https://commons.wikimedia.org/wiki/File:Lenin_1897.jpg
+  Licence: Public domain (PD-old)
+- lenin-1900 (V. I. Lenin): Photo: Y. Mebius, February 1900, public domain, via Wikimedia Commons
+  Source: https://commons.wikimedia.org/wiki/File:Lenin_1900.jpg
+  Licence: Public domain (PD-old)
+- lenin-1916 (V. I. Lenin): Photo: Wilhelm Plier, February 1916, public domain, via Wikimedia Commons
+  Source: https://commons.wikimedia.org/wiki/File:Lenin_in_Switzerland.jpg
+  Licence: Public domain (PD-1923, PD-Switzerland-old-unknown, PD-anon-70-EU)
+  Note: File says the image was extracted from another file.
+- lenin-1919 (V. I. Lenin): Photo: Viktor Bulla, March 1919, public domain, Library of Congress, via Wikimedia Commons
+  Source: https://commons.wikimedia.org/wiki/File:Lenin_loc_ggbain.jpg
+  Licence: Public domain (LOC-image, PD-Russia)
+  Note: Library of Congress Prints and Photographs, digital ID ggbain.34971, as stated on the file.
+- lenin-1920 (V. I. Lenin): Photo: unknown, presumably official, April 1920, public domain, via Wikimedia Commons
+  Source: https://commons.wikimedia.org/wiki/File:Lenin_in_1920.jpg
+  Licence: Public domain (PD-Russia)
+- lenin-1921 (V. I. Lenin): Photo: unspecified, 26 May 1921, public domain, via Wikimedia Commons
+  Source: https://commons.wikimedia.org/wiki/File:Lenin_1921.jpg
+  Licence: Public domain (PD-old-100-expired)
+  Note: Source pixels are below 500×700, so this JPEG is a mild enlargement and looks softer.
+- stalin-1894 (Joseph Stalin): Photo: unknown photographer, 1893/1894, public domain, via Wikimedia Commons
+  Source: https://commons.wikimedia.org/wiki/File:Joseph_Stalin_in_1893.jpg
+  Licence: Public domain (PD-old)
+  Note: Both the title year and the metadata year are recorded. Neither was chosen over the other.
+- stalin-1902 (Joseph Stalin): Photo: unknown photographer, 1902 profile, public domain, via Wikimedia Commons
+  Source: https://commons.wikimedia.org/wiki/File:%D0%98%D0%BE%D1%81%D0%B8%D1%84_%D0%92%D0%B8%D1%81%D1%81%D0%B0%D1%80%D0%B8%D0%BE%D0%BD%D0%BE%D0%B2%D0%B8%D1%87_%D0%94%D0%B6%D1%83%D0%B3%D0%B0%D1%88%D0%B2%D0%B8%D0%BB%D0%B8_(%D0%A1%D1%82%D0%B0%D0%BB%D0%B8%D0%BD)_%D0%B2_1902_%D0%B3%D0%BE%D0%B4%D1%83_%D0%BF%D1%80%D0%BE%D1%84%D0%B8%D0%BB%D1%8C_%D1%84%D0%BE%D1%82%D0%BE.jpg
+  Licence: Public domain (PD-old)
+- stalin-1943 (Joseph Stalin): Photo: U.S. Signal Corps, 28 November 1943, public domain, via Wikimedia Commons
+  Source: https://commons.wikimedia.org/wiki/File:Cropped_Stalin_1943.jpg
+  Licence: Public domain (PD-USGov-Military-Army)
+  Note: File credit: http://hdl.loc.gov/loc.pnp/cph.3a33351
+- stalin-1945 (Joseph Stalin): Photo: U.S. National Archives (NARA 198797), 17 July 1945, public domain, via Wikimedia Commons
+  Source: https://commons.wikimedia.org/wiki/File:Josef_Stalin_-_NARA_-_198797.jpg
+  Licence: Public domain (PD-USGov)
+- stalin-1948 (Joseph Stalin): Photo: V. Kovrigin for TASS, 1948, public domain, via Wikimedia Commons
+  Source: https://commons.wikimedia.org/wiki/File:J.V._Stalin_TASS_Portrait.jpg
+  Licence: Public domain (PD-1996, PD-Russia)
+- mao-1920 (Mao Zedong): Photo: unknown photographer, 1920, public domain, via Wikimedia Commons
+  Source: https://commons.wikimedia.org/wiki/File:Mao_Zedong_(1920)_01.jpg
+  Licence: Public domain (PD-China-expired)
+  Note: A second 1920 file looked like a closer crop of a similar portrait and was not added.
+- mao-1935 (Mao Zedong): Photo: unknown photographer, 1935, public domain, via Wikimedia Commons
+  Source: https://commons.wikimedia.org/wiki/File:Mao_Zedong,_1935.jpg
+  Licence: Public domain (PD-China-1996)
+- mao-1940 (Mao Zedong): Photo: unknown photographer, 1940, public domain, via Wikimedia Commons
+  Source: https://commons.wikimedia.org/wiki/File:Mao_Zedong_(1940).jpg
+  Licence: Public domain (PD-China-1996)
+- castro-1959 (Fidel Castro): Photo: US News & World Report collection, Library of Congress, 15 April 1959, public domain, via Wikimedia Commons
+  Source: https://commons.wikimedia.org/wiki/File:Fidel_Castro_-_MATS_Terminal_Washington_1959.jpg
+  Licence: Public domain (PD-USNWR)
+  Note: Permission line on the file is {{PD-USNWR}}.
+- kim-1927 (Kim Il Sung): Photo: unknown photographer, 1927, public domain, via Wikimedia Commons
+  Source: https://commons.wikimedia.org/wiki/File:Kim_Il-sung_in_1927.jpg
+  Licence: Public domain (PD-China, PD-US)
+  Note: File credit: Kim Il-sung, With the Century, vol. 1, Foreign Languages Publishing House, Pyongyang, page cited on the file as [xxiv].
+- kim-banquet (Kim Il Sung): Photo: contributor-supplied public-domain assertion, not independently verified
+  Licence: Contributor-supplied public-domain assertion. Not independently verified. (unverified)
+  Note: The supplied image is a wide indoor scene. No date, photographer, or source page was supplied with it, and none was matched here. Public-domain status is a contributor-supplied assertion only. It was not independently verified. No source page, licence URL, date, or photographer is recorded because none was supplied and none was reliably matched.
+- kim-podium (Kim Il Sung): Photo: contributor-supplied public-domain assertion, not independently verified
+  Licence: Contributor-supplied public-domain assertion. Not independently verified. (unverified)
+  Note: No date, photographer, or source page was supplied with this image, and none was matched here. Public-domain status is a contributor-supplied assertion only. It was not independently verified. No source page, licence URL, date, or photographer is recorded because none was supplied and none was reliably matched.
+- kim-map (Kim Il Sung): Photo: contributor-supplied public-domain assertion, not independently verified
+  Licence: Contributor-supplied public-domain assertion. Not independently verified. (unverified)
+  Note: No date, photographer, or source page was supplied with this image, and none was matched here. Public-domain status is a contributor-supplied assertion only. It was not independently verified. No source page, licence URL, date, or photographer is recorded because none was supplied and none was reliably matched.
+- kim-coat (Kim Il Sung): Photo: contributor-supplied public-domain assertion, not independently verified
+  Licence: Contributor-supplied public-domain assertion. Not independently verified. (unverified)
+  Note: The supplied image shows brushwork and a canvas texture, so it may be a painting rather than a camera photograph. No date, painter or photographer, or source page was supplied, and none was matched here. Public-domain status is a contributor-supplied assertion only. It was not independently verified. No source page, licence URL, date, or photographer is recorded because none was supplied and none was reliably matched.
+- lenin-1891 (V. I. Lenin): Photo: I. A. Sharygin, 7 April 1891, public domain, via Wikimedia Commons
+  Source: https://commons.wikimedia.org/wiki/File:Lenin,_1891_(Photo_by_I.A.Sharygin).jpg
+  Licence: Public domain (PD-old)
+  US PD proof: Pre-1931 Russian photograph (1891); public domain in the US (PD-US-expired).
+- engels-1868 (Friedrich Engels): Photo: Wilhelm Heinrich Fischer, 1868–1869, public domain, via Wikimedia Commons
+  Source: https://commons.wikimedia.org/wiki/File:Engels1868.jpg
+  Licence: Public domain (PD-old)
+  US PD proof: Pre-1931 studio photograph by Wilhelm Heinrich Fischer (1838–1904); public domain in the US (PD-old-100-expired).
+- engels-1893 (Friedrich Engels): Photo: 1893, public domain, via Wikimedia Commons
+  Source: https://commons.wikimedia.org/wiki/File:Friedrich_Engels_(enhanced).jpg
+  Licence: Public domain (PD-Art|PD-old-70)
+  US PD proof: Pre-1931 photograph (1893); public domain in the US (PD-US-expired).
+- stalin-1913 (J. V. Stalin): Photo: circa 1913, Nationaal Archief, public domain, via Wikimedia Commons
+  Source: https://commons.wikimedia.org/wiki/File:Joseph_Stalin,_portret_op_ongeveer_33-jarige_leeftijd,_van_rond_1913.jpg
+  Licence: Public domain (PD-RusEmpire, PD-US-1923)
+  US PD proof: Pre-1931 photograph (circa 1913), Nationaal Archief (Netherlands); PD-US-1923.
+- marx-1864 (Karl Marx): Photo: circa 1864, public domain, via Wikimedia Commons
+  Source: https://commons.wikimedia.org/wiki/File:Marx%2BFamily_and_Engels.jpg
+  Licence: Public domain (PD-old-expired)
+  US PD proof: Pre-1931 photograph (circa 1864); public domain in the US (PD-US-expired).
+- marx-1866 (Karl Marx): Photo: London Photographic Comp., Margate, March 1866, public domain, via Wikimedia Commons
+  Source: https://commons.wikimedia.org/wiki/File:Karl_Marx_1866.03_Margate-1.1A.jpg
+  Licence: Public domain (PD-Art|PD-old-70)
+  US PD proof: Pre-1931 studio photograph (March 1866, RGASPI F.389 Op.1 D.4); public domain in the US (PD-US-expired).
+- marx-1867 (Karl Marx): Photo: Friedrich Karl Wunder, 1867, public domain, via Wikimedia Commons
+  Source: https://commons.wikimedia.org/wiki/File:Marx1867.jpg
+  Licence: Public domain (PD-old-100)
+  US PD proof: Pre-1931 studio photograph (1867) by Friedrich Karl Wunder (1815–1893), IISH Record 696130; PD-old-100-expired.
+- marx-1869 (Karl Marx): Photo: Emilian Fehrenbach, 1869, public domain, via Wikimedia Commons
+  Source: https://commons.wikimedia.org/wiki/File:Karl_Marx_-_Fehrenbach.jpg
+  Licence: Public domain (PD-old-100)
+  US PD proof: Pre-1931 studio photograph (1869) by Emilian Fehrenbach; public domain in the US (PD-old-100-expired).
+- mao-1913 (Mao Zedong): Photo: Spring 1913, public domain, via Wikimedia Commons
+  Source: https://commons.wikimedia.org/wiki/File:Mao_Zedong_1913.jpg
+  Licence: Public domain (PD-China, PD-US-1996)
+  US PD proof: Pre-1931 photograph (Spring 1913); public domain in China and the US (PD-US-1996 / PD-US-expired).
+- mao-1944 (Mao Zedong): Photo: 6 December 1944, U.S. National Archives (NARA 196235), public domain, via Wikimedia Commons
+  Source: https://commons.wikimedia.org/wiki/File:Mao_Tse-Tung,_leader_of_China%27s_Communists,_addresses_some_of_his_followers._-_NARA_-_196235.jpg
+  Licence: Public domain (PD-USGov)
+  US PD proof: U.S. National Archives (NARA ARC 196235); work of the U.S. federal government (PD-USGov).
+- mao-1945 (Mao Zedong): Photo: 27 August 1945, U.S. National Archives (NARA 531400), public domain, via Wikimedia Commons
+  Source: https://commons.wikimedia.org/wiki/File:1945_Conference_between_Communists_and_Americans_in_Yan%27an_-_NARA_-_531400.jpg
+  Licence: Public domain (PD-USGov)
+  US PD proof: U.S. National Archives (NARA ARC 531400); work of the U.S. federal government (PD-USGov).
+- mao-1975 (Mao Zedong): Photo: 2 December 1975, Gerald R. Ford Presidential Library, public domain, via Wikimedia Commons
+  Source: https://commons.wikimedia.org/wiki/File:Kissinger,_Ford_and_Mao,_1975_A7912.jpg
+  Licence: Public domain (PD-USGov-POTUS)
+  US PD proof: Gerald R. Ford Presidential Library (A7912); work of the U.S. federal government (PD-USGov-POTUS).
+- castro-1953 (Fidel Castro): Photo: July 1953, Cuban archives, public domain, via Wikimedia Commons
+  Source: https://commons.wikimedia.org/wiki/File:Fidel_Castro_under_arrest_after_the_Moncada_attack_1953.jpg
+  Licence: Public domain (PD-Cuba, PD-1996|Cuba)
+  US PD proof: 1953 Cuban photograph; 25-year Cuban photo term expired 1978, before Jan 1, 1996 URAA date (PD-1996|Cuba).
+- castro-1959-dc (Fidel Castro): Photo: U.S. Department of State, April 1959, public domain, via Wikimedia Commons
+  Source: https://commons.wikimedia.org/wiki/File:Fidel_Castro_during_a_visit_to_Washington.jpg
+  Licence: Public domain (PD-USGov)
+  US PD proof: U.S. Department of State official photograph (April 1959); work of the U.S. federal government (PD-USGov).
+- castro-1959-mtl (Fidel Castro): Photo: Paul Henri Talbot / La Presse (BAnQ), 26 April 1959, public domain, via Wikimedia Commons
+  Source: https://commons.wikimedia.org/wiki/File:Fidel_Castro_Montreal_1959_3.jpg
+  Licence: Public domain (PD-US-no notice, PD-URAA-Simul|Canada)
+  US PD proof: Published in La Presse (Montreal, 26 April 1959, BAnQ) simultaneously in the US without copyright notice (PD-US-no notice).
+- castro-1960-un (Fidel Castro): Photo: Warren K. Leffler, 22 September 1960, Library of Congress (USNWR), public domain, via Wikimedia Commons
+  Source: https://commons.wikimedia.org/wiki/File:Fidel_Castro_-_UN_General_Assembly_1960.jpg
+  Licence: Public domain (PD-USNWR, LOC-image (cph.3c34150))
+  US PD proof: U.S. News & World Report Magazine Photograph Collection, Library of Congress (cph.3c34150), dedicated to the public domain (PD-USNWR).
+- castro-1960-ny (Fidel Castro): Photo: Marty Lederhandler, 20 September 1960, public domain, via Wikimedia Commons
+  Source: https://commons.wikimedia.org/wiki/File:Fidel_Castro_and_Nikita_Khrushchev_hug_at_United_Nations_1960.jpg
+  Licence: Public domain (PD-US-no renewal)
+  US PD proof: Published in the United States in September 1960 and not renewed after 28 years (PD-US-no renewal).
+- kim-1946 (Kim Il Sung): Photo: Korean People Journal, 1946 (Shinkan Sha), public domain, via Wikimedia Commons
+  Source: https://commons.wikimedia.org/wiki/File:Kim_Il-sung_1946.JPG
+  Licence: Public domain (PD-Japan-oldphoto)
+  US PD proof: Published in Japan in 1946 (Shinkan Sha, The First Anniversary of Korean Liberation); 10-year pre-1957 Japanese photo term expired 1956, before Jan 1, 1996 URAA date (PD-Japan-oldphoto / US PD).
+
+Removed (not shipped):
+- marx-1872: Removed. Commons file Karl Marx in 1872.png is CC BY-SA 3.0 de (Bundesarchiv). The required attribution, licence URL, and a notice that the file was cropped, turned grayscale and grained would have to travel on the card front, in GIF and APNG frames, and through QR send and receipt. Receipt currently replaces the credit with "photo travelled by QR", and the QR credit field is capped at 200 characters. That is not a clean way to keep a ShareAlike credit, so the file is not shipped. No replacement sitting was added.
+- mao-cap: Removed. File:Mao_Zedong_with_cap.jpg carries PD-China only. US status, including URAA restoration, was not established.
+- mao-1937-snow: Removed. File:Mao_Zedong_1937.jpg is tagged cc-zero, author Edgar Snow, date 1937. A CC0 tag on that file does not by itself show that the 1937 photograph is free of the photographer's copyright.
+- kim-1946: Removed. File:Kim_Il_Sung_during_1946_elections.jpg. The file's machine date was an upload date, not a demonstrated capture date, and the author field was not a reliable photographer credit. PD-North Korea and PD-old-50 do not establish US status. A claimed 1948 Soviet publication would also complicate which country's law applies. Held out until there is a clearer record.
+- kim-1950: Removed. File:Kim_Il-sung_in_1950.jpg is tagged PD-North Korea and PD-1996. The publication history behind that claim was not verified. Held out until there is a clearer record.
+- stalin-1942: Removed. File:JStalin_Secretary_general_CCCP_1942.jpg is a Library of Congress FSA/OWI item (fsa.8e00858) with no known restrictions, but it carries no clear public-domain dedication, so US public-domain status is not established. Held out until there is a clearer record.
+- castro-1979: Removed. File:Fidel_Castro,_Prime_Minister_of_Cuba._Castro_at_the_United_Nations,_New_York._(cropped).jpg is from the Bernard Gotfryd Collection at the Library of Congress (gtfy.00954). PD-Gotfryd means no known restrictions on publication, not a public-domain dedication, so US public-domain status is not established. Held out until there is a clearer record.

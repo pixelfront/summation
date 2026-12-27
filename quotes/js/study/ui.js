@@ -22,7 +22,8 @@ const HTML=`
  <ul id="nbList" class="nb-list" aria-label="Notes"></ul>
  <div id="nbEmpty" class="nb-empty" hidden><p class="nb-k">${KRUP}</p><p class="note">N. K. Krupskaya. Tap New excerpt to start your copy-book.</p></div>
  <p class="note">Tick a note to put it on the print sheet and in Share. With nothing ticked, Print and Share use every note.</p>
- <div class="row nb-conv study-el"><button type="button" id="nbFromQd" class="study-el" aria-haspopup="dialog">From Quote Deck</button><button type="button" id="nbToQd" class="study-el">To Quote Deck</button></div>
+ <div class="row nb-conv study-el"><button type="button" id="nbFromQd" class="study-el" aria-haspopup="dialog">From Quote Deck</button><button type="button" id="nbToQd" class="study-el">To Quote Deck</button><button type="button" id="nbFill" class="study-el">Fill missing portraits</button></div>
+ <section id="nbFillBox" class="ctl study-el" hidden aria-labelledby="nbFillH"><h2 id="nbFillH">FILL MISSING PORTRAITS</h2><p class="note" id="nbFillNotice"></p><div class="row"><button type="button" id="nbFillGo" class="pri">Run</button><button type="button" id="nbFillUndo" hidden>Undo all</button><button type="button" id="nbFillClose">Close</button></div><p class="note" id="nbFillMsg" aria-live="polite"></p><ul id="nbFillList" class="cb-fill-list" hidden></ul><div class="row" id="nbFillApplyRow" hidden><button type="button" id="nbFillApply" class="pri">Apply checked</button></div></section>
  <p class="note study-el" id="nbConv" hidden></p>
 </div>
 <div class="row sv-bar"><button type="button" id="nbNew" class="pri">New excerpt</button><button type="button" id="nbPrint">Print (<span id="nbPn">0</span>)</button><button type="button" id="nbShare" aria-expanded="false" aria-controls="nbShareSheet">Share (<span id="nbSn">0</span>)</button><button type="button" id="nbFile" aria-expanded="false" aria-controls="nbFileSheet">File</button></div>
@@ -66,8 +67,9 @@ const HTML=`
  </div>
  <div class="ex-img" role="group" aria-labelledby="imH"><span class="mk-lbl" id="imH">Image</span>
   <div class="ex-imrow"><canvas id="exImTh" class="ex-imth" role="img" aria-label="Chosen photo" hidden></canvas><span id="exImNone" class="note">No photo.</span></div>
-  <div class="row"><label class="btn file" for="exImFile" id="exImUp">Upload photo<input id="exImFile" type="file" accept="image/*"></label><button type="button" id="exImSearch">Search images</button><button type="button" id="exImEdit" hidden>Change</button><button type="button" id="exImDel" hidden>Remove</button></div>
+  <div class="row"><label class="btn file" for="exImFile" id="exImUp">Upload photo<input id="exImFile" type="file" accept="image/*"></label><button type="button" id="exImSearch">Search images</button><button type="button" id="exImTop">Use top portrait</button><button type="button" id="exImEdit" hidden>Change</button><button type="button" id="exImDel" hidden>Remove</button><button type="button" id="exImNoneBtn" hidden>No portrait</button><button type="button" id="exImDefBtn" hidden>Use default portrait</button><button type="button" id="exImTopUndo" hidden>Undo</button></div>
   <div class="seg" role="radiogroup" aria-label="Photo side" id="exImSide" hidden><button type="button" role="radio" data-v="back">Side: Back</button><button type="button" role="radio" data-v="front">Front</button></div>
+  <div id="exImTopAsk" class="ex-topask" role="group" aria-labelledby="exImTopAskT" hidden><p class="note" id="exImTopAskT"></p><div class="row"><button type="button" id="exImTopGo" class="pri">Search Wikimedia</button><button type="button" id="exImTopNo">Cancel</button></div></div>
   <p class="note" id="exImMsg" aria-live="polite"></p>
   <p class="note">Photos are redrawn on this phone before they are saved, so location and camera data and the file name are dropped. Search images connects only when you tap Search.</p></div>
  <div class="ex-links" role="group" aria-labelledby="lkH"><span class="mk-lbl" id="lkH">Links</span><ul class="ex-ll" id="exLinks" aria-labelledby="lkH"></ul>
@@ -151,7 +153,7 @@ const chosen=()=>queue.length?queue.map(id=>notes.find(n=>n.id===id)).filter(Boo
 function renderHome(){const q=$('#nbQ').value.trim().toLowerCase(),k=$('#nbSort').value;
  const list=sorted(notes,k).filter(n=>!q||[n.text,n.author,n.work,n.remind,(n.tags||[]).join(' '),pad(n.no),n.zid,zl(n.zid)].join(' ').toLowerCase().includes(q));
  $('#nbList').innerHTML=list.map(n=>{const t=n.remind||n.text.slice(0,40)+(n.text.length>40?'\u2026':''),s=[[n.author,n.loc].filter(Boolean).join(', '),(n.tags||[]).map(CBFILES.tag).join(' ')].filter(Boolean).join(' \u00b7 '),on=queue.includes(n.id),ind=k==='zid'?Math.min(3,CBZID.depth(n.zid))*8:0;
-  return '<li class="nb-row"><label class="nb-sel"><input type="checkbox" data-id="'+n.id+'"'+(on?' checked':'')+' aria-label="Print and share '+pad(n.no)+'"></label><button type="button" class="nb-open" data-id="'+n.id+'"'+(ind?' style="padding-left:'+(6+ind)+'px"':'')+'><b>'+pad(n.no)+'</b> <span class="nb-z">'+esc(n.zid||'')+'</span> <span>'+esc(t)+'</span>'+(prefs.listPreview&&n.text?'<span class="nb-pv">'+esc(n.text)+'</span>':'')+(s?'<small>'+esc(s)+'</small>':'')+'</button></li>'}).join('');
+  const bpR=(!(n.imageId&&n.photo)&&window.PORTRAITS)?PORTRAITS.resolveForNote(n):null;const th=bpR?'<img class="nb-th" alt="" src="'+esc(bpR.src)+'">':'';return '<li class="nb-row"><label class="nb-sel"><input type="checkbox" data-id="'+n.id+'"'+(on?' checked':'')+' aria-label="Print and share '+pad(n.no)+'"></label><button type="button" class="nb-open" data-id="'+n.id+'"'+(ind?' style="padding-left:'+(6+ind)+'px"':'')+'>'+th+'<b>'+pad(n.no)+'</b> <span class="nb-z">'+esc(n.zid||'')+'</span> <span>'+esc(t)+'</span>'+(prefs.listPreview&&n.text?'<span class="nb-pv">'+esc(n.text)+'</span>':'')+(s?'<small>'+esc(s)+'</small>':'')+'</button></li>'}).join('');
  $('#nbEmpty').hidden=notes.length>0;{const pv=$('#nbPv');pv.hidden=!notes.length;pv.setAttribute('aria-pressed',String(!!prefs.listPreview));pv.textContent=prefs.listPreview?'Hide quote text':'Show quote text'}$('#nbCount').textContent=notes.length?(list.length===notes.length?notes.length+' notes':list.length+' of '+notes.length+' notes')+(queue.length?' \u00b7 '+queue.length+' ticked':''):'';
  $('#nbToQd').disabled=!notes.length;const n=queue.length||notes.length;$('#nbPn').textContent=n;$('#nbSn').textContent=n;$('#nbPrint').disabled=!notes.length;$('#nbShare').disabled=!notes.length}
 async function toggleQ(id,on){queue=queue.filter(x=>x!==id);if(on)queue.push(id);await SDB.setQueue(queue);renderHome()}
@@ -196,10 +198,10 @@ function runClean(){const r=CLEAN.clean(raw,rules,keep);F('Text').value=r.text;c
  chipState();words();preview()}
 function words(){const n=(F('Text').value.match(/\S+/g)||[]).length;$('#exWc').textContent=n+(n===1?' word':' words')+(n>60?'. Long. Fine for a quotation you will cite; otherwise try the thesis form.':'')}
 function formNote(){const tags=F('Tags').value.split(',').map(t=>t.trim()).filter(Boolean);const base=ed||{};
- return CBFILES.note({id:base.id||rid(),zid:F('Zid').value.trim(),published:F('Pub').value.trim(),orgNotes:F('Org').value,photo:edImg?edImg.photo:null,no:base.no||nextNo(),kind:base.kind||'extract',text:F('Text').value.trim(),remind:F('Remind').value.trim(),author:F('Author').value.trim(),work:F('Work').value.trim(),
+ return CBFILES.note({id:base.id||rid(),zid:F('Zid').value.trim(),published:F('Pub').value.trim(),orgNotes:F('Org').value,photo:edImg?edImg.photo:(edBp?{side:edBpSide,bp:edBp}:null),no:base.no||nextNo(),kind:base.kind||'extract',text:F('Text').value.trim(),remind:F('Remind').value.trim(),author:F('Author').value.trim(),work:F('Work').value.trim(),
   loc:F('Loc').value.trim(),year:F('Year').value.trim(),dateRead:F('Date').value,edition:F('Ed').value.trim(),tags,mine:base.mine||'',agree:base.agree||'',why:base.why||'',question:base.question||'',back:base.back,
   raw:raw||base.raw||'',links:edLinks.slice(),imageId:edImg?edImg.imageId:'',made:base.made||stamp(),edited:stamp()},true)}
-function openForm(n,seed,place){ed=n||null;edLinks=n?(n.links||[]).map(l=>Object.assign({},l)):[];edImg=n&&n.imageId&&n.photo?{imageId:n.imageId,photo:Object.assign({},n.photo)}:null;edOldImg=n?n.imageId||'':'';$('#exImMsg').textContent='';raw=n?n.raw||'':'';cleaned=null;keep=new Set();rules=CLEAN.defaults();chips();
+function openForm(n,seed,place){ed=n||null;edLinks=n?(n.links||[]).map(l=>Object.assign({},l)):[];edImg=n&&n.imageId&&n.photo?{imageId:n.imageId,photo:Object.assign({},n.photo)}:null;edOldImg=n?n.imageId||'':'';edBp=!edImg&&n&&n.photo&&n.photo.bp?n.photo.bp:(!edImg&&seed&&seed.bp?seed.bp:'');edBpSide=!edImg&&n&&n.photo&&n.photo.side?n.photo.side:'back';edTopPrev=null;if($('#exImTopUndo'))$('#exImTopUndo').hidden=true;$('#exImMsg').textContent='';raw=n?n.raw||'':'';cleaned=null;keep=new Set();rules=CLEAN.defaults();chips();
  const v=n||seed||{};F('Text').value=v.text||'';F('Author').value=v.author||'';F('Work').value=v.work||'';F('Loc').value=v.loc||'';F('Year').value=v.year||'';
  F('Date').value=v.dateRead||today();F('Ed').value=v.edition||'';F('Remind').value=v.remind||'';F('Tags').value=(v.tags||[]).join(', ');F('Pub').value=n?n.published||'':'';F('Org').value=(n||seed||{}).orgNotes||'';$('#exMore').hidden=!n;
   {const du=!n&&seed&&seed.fromDeck?notes.find(x=>dupKey(x.text,x.author)===dupKey(seed.text,seed.author)):null,el=$('#exDup');el.hidden=!du;el.textContent=du?'Already in Copy-book as '+zl(du.zid)+'.':''}
@@ -214,7 +216,7 @@ async function save(then){if(!placeCheck()){$('#exMsg').textContent='Fix the car
   $('#exMsg').textContent='Saved as '+pad(n.no)+' \u00b7 '+zl(n.zid)+'. Same source kept for the next one.';F('Loc').focus();F('Loc').select();return n}
  ed=n;edLinks=(n.links||[]).map(l=>Object.assign({},l));$('#exH').innerHTML='<b>EDIT</b> '+pad(n.no)+' <span class="ex-hz">'+esc(zl(n.zid))+'</span>';$('#exDel').hidden=false;$('#exMore').hidden=false;plMode='keep';plRef=n.id;placeSync(true);linksRender();return n}
 // ---------- place (Luhmann ID) ----------
-let plMode='new',plRef=null,lastId=null,edLinks=[],edImg=null,edOldImg='';
+let plMode='new',plRef=null,lastId=null,edLinks=[],edImg=null,edOldImg='';let edBp='',edBpSide='back',edTopPrev=null;
 const byId=id=>notes.find(n=>n.id===id)||null;
 const firstWords=n=>n?(n.author?n.author+' \u2014 ':'')+CBFILES.words(n.remind||n.text,5):'';
 function suggest(){const used=zset(ed&&ed.id),r=byId(plRef);
@@ -241,10 +243,36 @@ function linksRender(){const cur={id:ed?ed.id:'(new)',zid:F('Zid').value.trim(),
   (i<stored?'<select aria-label="Link type for '+esc(zl(l.zid))+'" data-i="'+i+'">'+CBFILES.RELS.map(r=>'<option'+(r===l.rel?' selected':'')+'>'+r+'</option>').join('')+'</select><button type="button" class="ex-lx" data-i="'+i+'" aria-label="Remove link to '+esc(zl(l.zid))+'">Remove</button>':'')+'</li>').join(''):'<li class="note">No links yet.</li>';
  const B=ed?CBFILES.backlinks(Object.assign({},ed,{zid:cur.zid}),notes):[];$('#exBl').innerHTML=B.length?B.map(b=>'<li><button type="button" class="ex-bl" data-id="'+b.id+'"><b>'+esc(zl(b.zid))+'</b> '+esc(firstWords(b))+'</button></li>').join(''):'<li class="note">No cards link here yet.</li>'}
 // ---------- image row (photo lab, upload and search) ----------
-function imgRender(){const has=!!edImg,th=$('#exImTh');$('#exImNone').hidden=has;th.hidden=!has;$('#exImEdit').hidden=!has;$('#exImDel').hidden=!has;$('#exImSide').hidden=!has;
- if(has){const src=CBPHOTO.get(edImg.imageId);if(src){const s=Math.min(1,160/Math.max(src.width,src.height));th.width=Math.round(src.width*s);th.height=Math.round(src.height*s);th.getContext('2d').drawImage(src,0,0,th.width,th.height)}
+function currentResolvedBp(){
+ if(edImg||edBp==='none'||!window.PORTRAITS)return null;
+ return PORTRAITS.resolveForNote({author:F('Author').value.trim(),text:F('Text').value.trim(),imageId:'',photo:edBp?{side:edBpSide,bp:edBp}:null});
+}
+function imgRender(){
+ const has=!!edImg,def=!has?currentResolvedBp():null,th=$('#exImTh'),lbl=$('#exImNone');
+ const showAny=has||!!def;
+ th.hidden=!showAny;
+ $('#exImEdit').hidden=!showAny;
+ $('#exImDel').hidden=!has;
+ $('#exImNoneBtn').hidden=has||edBp==='none';
+ if($('#exImDefBtn')&&edBp!=='none')$('#exImDefBtn').hidden=true;
+ $('#exImSide').hidden=!showAny;
+ if(has){
+  lbl.hidden=true;
+  const src=CBPHOTO.get(edImg.imageId);
+  if(src){const s=Math.min(1,160/Math.max(src.width,src.height));th.width=Math.round(src.width*s);th.height=Math.round(src.height*s);th.getContext('2d').drawImage(src,0,0,th.width,th.height)}
   else CBPHOTO.load(edImg.imageId).then(c=>{if(c&&edImg)imgRender()}).catch(()=>{});
-  d.querySelectorAll('#exImSide [role=radio]').forEach(b=>b.setAttribute('aria-checked',String(b.dataset.v===edImg.photo.side)))}}
+  d.querySelectorAll('#exImSide [role=radio]').forEach(b=>b.setAttribute('aria-checked',String(b.dataset.v===edImg.photo.side)));
+ }else if(def){
+  lbl.hidden=false;lbl.textContent='Default portrait: '+def.authorName;
+  const src=CBPHOTO.get(def.bp);
+  if(src){const s=Math.min(1,160/Math.max(src.width,src.height));th.width=Math.round(src.width*s);th.height=Math.round(src.height*s);th.getContext('2d').drawImage(src,0,0,th.width,th.height)}
+  else CBPHOTO.loadBundled(def.bp).then(c=>{if(c&&!edImg)imgRender()}).catch(()=>{});
+  d.querySelectorAll('#exImSide [role=radio]').forEach(b=>b.setAttribute('aria-checked',String(b.dataset.v===edBpSide)));
+ }else{
+  lbl.hidden=false;lbl.textContent=edBp==='none'?'No portrait.':'No photo.';
+  $('#exImDefBtn').hidden=edBp!=='none';
+ }
+}
 function tagView(){const t=F('Tags').value.split(',').map(x=>x.trim()).filter(Boolean);$('#exTagV').textContent=t.length?t.map(CBFILES.tag).join(' '):''}
 function orgCount(){$('#exOrgN').textContent=F('Org').value.length+' / 1000'}
 async function gotPhoto(m,credit,opener){let warn='';try{warn=await CBPHOTO.save(m)}catch(e){$('#exImMsg').textContent='The photo could not be saved: this phone is out of storage for it. The note is kept without the photo.';return}
@@ -254,7 +282,7 @@ async function gotPhoto(m,credit,opener){let warn='';try{warn=await CBPHOTO.save
    imgRender();preview();$('#exImMsg').textContent='Photo ready ('+(ph.side==='front'?'front':'back')+'). Tap Save to keep it.'+(warn?' '+warn:'')}})}
 // ---------- previews ----------
 let ptimer=0;function preview(){clearTimeout(ptimer);ptimer=setTimeout(drawEx,120)}
-let exTok=0;async function drawEx(){if(cur!=='exView')return;const t=++exTok,n=formNote()||{id:'preview',zid:F('Zid').value.trim(),no:ed?ed.no:nextNo(),text:'',remind:'',tags:[],links:edLinks,orgNotes:F('Org').value,imageId:edImg?edImg.imageId:'',photo:edImg?edImg.photo:null};
+let exTok=0;async function drawEx(){if(cur!=='exView')return;const t=++exTok,n=formNote()||{id:'preview',zid:F('Zid').value.trim(),no:ed?ed.no:nextNo(),text:'',remind:'',tags:[],links:edLinks,orgNotes:F('Org').value,imageId:edImg?edImg.imageId:'',author:F('Author').value.trim(),photo:edImg?edImg.photo:(edBp?{side:edBpSide,bp:edBp}:null)};
  await SHEET.fontsReady(prefs);await CBPHOTO.prepare([n]);if(t!==exTok)return;const all=notes.filter(x=>x.id!==n.id).concat([n]);
  const pg=SHEET.paginate([n],Object.assign({},prefs,{sides:'sandwich',flip:'page',offX:0,offY:0}),all),src=SHEET.render(pg,0,scratch(),true),c=pg.g.cells[0],cv=$('#exCv');
  cv.width=c.w;cv.height=c.h;cv.getContext('2d').drawImage(src,c.x,c.y,c.w,c.h,0,0,c.w,c.h);const L=pg.cards[0]&&pg.cards[0].L;
@@ -400,10 +428,48 @@ function build(){if(built)return;built=true;(d.getElementById('live')||d.body.la
   try{const m=await CBPHOTO.fromFile(f);$('#exImMsg').textContent='';gotPhoto(m,null,$('#exImSearch'))}catch(err){$('#exImMsg').textContent=err.message}});
  $('#exImSearch').addEventListener('click',e=>{const tags=F('Tags').value.split(',').map(t=>t.trim()).filter(Boolean);
   CBSEARCH.open({query:F('Author').value.trim()||tags[0]||'',opener:e.currentTarget,onPick:(m,c)=>gotPhoto(m,c,$('#exImSearch')),onUpload:()=>F('ImFile').click()})});
- $('#exImEdit').addEventListener('click',async e=>{if(!edImg)return;const src=await CBPHOTO.load(edImg.imageId);if(!src){$('#exImMsg').textContent='The photo is missing on this phone.';return}
+ $('#exImEdit').addEventListener('click',async e=>{if(!edImg){$('#exImSearch').click();return;}const src=await CBPHOTO.load(edImg.imageId);if(!src){$('#exImMsg').textContent='The photo is missing on this phone.';return}
   CBPHOTO.lab({src,photo:edImg.photo,layout:prefs.layout,orient:prefs.orient1,opener:e.currentTarget,onDone:ph=>{edImg.photo=ph;imgRender();preview()}})});
- $('#exImDel').addEventListener('click',()=>{edImg=null;imgRender();preview();$('#exImMsg').textContent='Photo removed. Tap Save to keep the change.';$('#exImSearch').focus()});
- d.querySelectorAll('#exImSide [role=radio]').forEach(b=>b.addEventListener('click',()=>{if(!edImg)return;const v=b.dataset.v;if(edImg.photo.side===v)return;edImg.photo.side=v;
+ $('#exImDel').addEventListener('click',()=>{edImg=null;edBp='';imgRender();preview();$('#exImMsg').textContent='Photo removed. Tap Save to keep the change.';$('#exImSearch').focus()});
+ $('#exImNoneBtn').addEventListener('click',()=>{edImg=null;edBp='none';edTopPrev=null;$('#exImTopUndo').hidden=true;imgRender();preview();$('#exImMsg').textContent='No portrait set. Tap Save to keep it.'});
+ $('#exImDefBtn').addEventListener('click',()=>{edBp='';imgRender();preview();$('#exImMsg').textContent='Default portrait restored. Tap Save to keep it.'});
+ F('Author').addEventListener('input',()=>{if(edBp!=='none'&&!edImg){edBp='';imgRender();preview()}});
+ let exTopWho='';
+ function hideTopAsk(){const a=$('#exImTopAsk');if(a)a.hidden=true;exTopWho=''}
+ $('#exImTop').addEventListener('click',()=>{
+  const who=F('Author').value.trim();
+  if(!who){$('#exImMsg').textContent='Enter an Author name first.';F('Author').focus();return}
+  if(navigator.onLine===false){$('#exImMsg').textContent='Offline: search needs a connection.';return}
+  exTopWho=who;$('#exImTopAskT').textContent='Searches Wikimedia for "'+who+'". Sends that name and your IP address.';
+  $('#exImTopAsk').hidden=false;$('#exImMsg').textContent='';$('#exImTopGo').focus();
+ });
+ $('#exImTopNo').addEventListener('click',()=>{hideTopAsk();$('#exImMsg').textContent='Cancelled. Nothing was sent.';$('#exImTop').focus()});
+ $('#exImTopGo').addEventListener('click',async()=>{
+  const who=exTopWho;hideTopAsk();
+  if(!who)return;
+  if(navigator.onLine===false){$('#exImMsg').textContent='Offline: search needs a connection.';return}
+  const btn=$('#exImTop');btn.disabled=true;btn.textContent='Searching…';$('#exImMsg').textContent='Searching Wikimedia for '+who+'…';
+  try{
+   const hit=await PORTRAITS.fetchTopPortrait(who);
+   if(!hit){$('#exImMsg').textContent='No usable portrait found on Wikimedia for '+who+'.';return}
+   const m=await CBPHOTO.fromURL(hit.url);
+   const warn=await CBPHOTO.save(m);
+   edTopPrev={edImg:edImg?{imageId:edImg.imageId,photo:Object.assign({},edImg.photo)}:null,edBp,edBpSide,org:F('Org').value};
+   const ph=Object.assign({},CBPHOTO.DEF,{side:'back',credit:hit.credit});
+   edImg={imageId:m.id,photo:ph};edBp='';
+   if(window.CBSEARCH&&hit.credit){const line=CBSEARCH.creditLine(hit.credit),o=F('Org');if(!o.value.includes(line)){o.value=(o.value.trim()?o.value.replace(/\s+$/,'')+'\n':'')+line;o.value=o.value.slice(0,1000)}orgCount();linksRender()}
+   $('#exImTopUndo').hidden=false;imgRender();preview();
+   $('#exImMsg').textContent='Top portrait loaded (back). Tap Undo to revert, or Save to keep it.'+(warn?' '+warn:'');
+  }catch(e){$('#exImMsg').textContent=(e&&e.message)||'Search failed. Try again.'}
+  finally{btn.disabled=false;btn.textContent='Use top portrait'}
+ });
+ $('#exImTopUndo').addEventListener('click',()=>{
+  if(!edTopPrev)return;
+  if(edImg&&edImg.imageId&&(!edTopPrev.edImg||edTopPrev.edImg.imageId!==edImg.imageId))SDB.delPhoto(edImg.imageId).catch(()=>{});
+  edImg=edTopPrev.edImg;edBp=edTopPrev.edBp;edBpSide=edTopPrev.edBpSide;F('Org').value=edTopPrev.org;orgCount();linksRender();
+  edTopPrev=null;$('#exImTopUndo').hidden=true;imgRender();preview();$('#exImMsg').textContent='Portrait undone.';
+ });
+ d.querySelectorAll('#exImSide [role=radio]').forEach(b=>b.addEventListener('click',()=>{const v=b.dataset.v;if(!edImg){const def=currentResolvedBp();if(!def)return;if(edBpSide===v)return;edBpSide=v;edBp=def.bp;imgRender();preview();$('#exImMsg').textContent='Default portrait moved to '+(v==='front'?'front':'back')+'. Tap Save to keep it.';return}if(edImg.photo.side===v)return;edImg.photo.side=v;
   const src=CBPHOTO.get(edImg.imageId);if(src&&edImg.photo.crop){const bs=CBPHOTO.boxSize(v,prefs.layout,203,prefs.orient1);edImg.photo.crop=CBPHOTO.fillCrop(src.width,src.height,bs.w,bs.h)}imgRender();preview()}));
  $('#exPaste').addEventListener('click',async()=>{try{const t=await navigator.clipboard.readText();if(!t){$('#exSum').textContent='The clipboard is empty.';return}ta.value=t;raw=t;runClean()}
   catch(_){$('#exSum').textContent='Paste was not allowed. Long-press the box, then Paste.';ta.focus()}});
@@ -425,6 +491,114 @@ function build(){if(built)return;built=true;(d.getElementById('live')||d.body.la
  $('#pickPrint').addEventListener('click',()=>{const s=picked();if(s)openPrint([Object.assign({id:'box-card',no:0,remind:'',tags:[],loc:''},s)],'One card from the box. It is not saved in the copy-book.')});
  // two-way conversion (addendum B)
  $('#nbFromQd').addEventListener('click',e=>fromDeckSheet(e.currentTarget));
+ let cbFillPending=[],cbFillUndoSnap=null;
+ function openFillReview(){
+  const list=$('#nbFillList'),row=$('#nbFillApplyRow'),home=$('#nbFillBox');
+  if(!window.CBDLG)return;
+  const undo=$('#nbFillUndo');
+  CBDLG.open({title:'REVIEW PORTRAITS',id:'nbFillReview',opener:$('#nbFillGo'),build:(body)=>{
+   body.appendChild(list);body.appendChild(row);body.appendChild(undo);
+  },onClose:()=>{home.appendChild(list);home.appendChild(row);const go=$('#nbFillGo');go.parentNode.insertBefore(undo,go.nextSibling)}});
+ }
+
+ function cbMissing(){
+  const bundled=[],remote=[],distinct=new Map();
+  for(const n of notes){
+   if((n.imageId&&n.photo)||(n.photo&&n.photo.bp))continue;
+   const r=window.PORTRAITS?PORTRAITS.resolve(n.author,n.text):null;
+   if(r)bundled.push({n,r});
+   else{const k=window.PORTRAITS?PORTRAITS.normName(n.author):String(n.author||'').trim().toLowerCase();if(k){remote.push({n,k});if(!distinct.has(k))distinct.set(k,n.author)}}
+  }
+  return{bundled,remote,distinct};
+ }
+ $('#nbFill').addEventListener('click',()=>{
+  const info=cbMissing(),box=$('#nbFillBox');
+  if(window.CBDLG&&CBDLG.isOpen)CBDLG.close('applied');
+  cbFillPending=[];$('#nbFillList').innerHTML='';$('#nbFillList').hidden=true;$('#nbFillApplyRow').hidden=true;$('#nbFillMsg').textContent='';
+  const n=info.distinct.size,b=info.bundled.length;
+  if(!n&&!b){$('#nbFillNotice').textContent='Every note already has a portrait (or is set to No portrait).';$('#nbFillGo').hidden=true}
+  else{$('#nbFillGo').hidden=false;$('#nbFillNotice').textContent=(n>0?'Searches Wikimedia for '+n+(n===1?' author name':' author names')+'. Sends those names and your IP address.':'No outside search needed.')+(b>0?' ('+b+' bundled offline '+(b===1?'portrait':'portraits')+' will be filled first.)':'')}
+  box.hidden=false;box.scrollIntoView({block:'nearest'});
+ });
+ $('#nbFillClose').addEventListener('click',()=>{$('#nbFillBox').hidden=true;$('#nbFill').focus()});
+ $('#nbFillGo').addEventListener('click',async()=>{
+  const info=cbMissing(),btn=$('#nbFillGo'),msg=$('#nbFillMsg'),list=$('#nbFillList');
+  btn.disabled=true;cbFillPending=[];list.innerHTML='';list.hidden=true;$('#nbFillApplyRow').hidden=true;
+  const snap=[];
+  // 1. Fill bundled writers offline first
+  for(const item of info.bundled){
+   snap.push({n:Object.assign({},item.n),addedImg:''});
+   const upd=CBFILES.note(Object.assign({},item.n,{photo:{side:'back',bp:item.r.bp}}),true);
+   if(upd)await SDB.put(upd);
+  }
+  if(info.bundled.length){await reload();renderHome()}
+  if(!info.distinct.size){
+   cbFillUndoSnap=snap.length?snap:null;$('#nbFillUndo').hidden=!cbFillUndoSnap;
+   msg.textContent='Filled '+info.bundled.length+' bundled '+(info.bundled.length===1?'portrait':'portraits')+' offline.';
+   btn.disabled=false;return;
+  }
+  if(navigator.onLine===false){
+   cbFillUndoSnap=snap.length?snap:null;$('#nbFillUndo').hidden=!cbFillUndoSnap;
+   msg.textContent='Offline: search needs a connection.'+(info.bundled.length?' '+info.bundled.length+' bundled defaults were filled offline.':' Bundled defaults still appear.');
+   btn.disabled=false;return;
+  }
+  // 2. Search remaining distinct authors one at a time, >= 1 second apart
+  const byKey=new Map();let stopped='',idx=0;
+  for(const [k,who] of info.distinct.entries()){
+   if(idx>0)await new Promise(r=>setTimeout(r,1050));
+   idx++;msg.textContent='Searching '+idx+'/'+info.distinct.size+': '+who+'…';
+   try{
+    const hit=await PORTRAITS.fetchTopPortrait(who);
+    if(hit){const m=await CBPHOTO.fromURL(hit.url);const thumb=m.canvas.toDataURL('image/jpeg',0.75);byKey.set(k,{who,hit,m,thumb})}
+   }catch(e){
+    stopped=(e&&e.code==='429')?'Stopped on HTTP 429 (rate limited). Keeping what was found.':'Stopped on error: '+((e&&e.message)||'search failed')+'. Keeping what was found.';
+    break;
+   }
+  }
+  for(const item of info.remote){
+   const found=byKey.get(item.k);if(!found)continue;
+   cbFillPending.push({n:item.n,who:found.who,hit:found.hit,m:found.m});
+   const li=document.createElement('li');
+   li.innerHTML='<label class="cb-fill-item"><input type="checkbox" checked data-id="'+esc(item.n.id)+'"><img alt="" src="'+found.thumb+'"><span><b>'+esc(found.who)+'</b><i>'+esc(PORTRAITS.shortCredit(found.hit.credit))+'</i></span></label>';
+   list.appendChild(li);
+  }
+  if(cbFillPending.length){
+   list.hidden=false;$('#nbFillApplyRow').hidden=false;openFillReview();
+   msg.textContent=(stopped?stopped+' ':'')+'Found '+cbFillPending.length+' '+(cbFillPending.length===1?'portrait':'portraits')+'. Untick any you do not want, then tap Apply checked.';
+  }else{msg.textContent=stopped||'No new portraits found on Wikimedia.'}
+  if(snap.length){cbFillUndoSnap=snap;$('#nbFillUndo').hidden=false}
+  btn.disabled=false;
+ });
+ $('#nbFillApply').addEventListener('click',async()=>{
+  const checked=new Set([...$('#nbFillList').querySelectorAll('input[type=checkbox]:checked')].map(x=>x.dataset.id));
+  const snap=cbFillUndoSnap?cbFillUndoSnap.slice():[];let n=0;
+  for(const p of cbFillPending){
+   if(!checked.has(p.n.id))continue;
+   const copyM=Object.assign({},p.m,{id:'p'+crypto.randomUUID().replace(/-/g,'').slice(0,18)});
+   await CBPHOTO.save(copyM);
+   snap.push({n:Object.assign({},p.n),addedImg:copyM.id});
+   const ph=Object.assign({},CBPHOTO.DEF,{side:'back',credit:p.hit.credit});
+   let org=p.n.orgNotes||'';
+   if(window.CBSEARCH&&p.hit.credit){const line=CBSEARCH.creditLine(p.hit.credit);if(!org.includes(line))org=(org.trim()?org.replace(/\s+$/,'')+'\n':'')+line}
+   const upd=CBFILES.note(Object.assign({},p.n,{imageId:copyM.id,photo:ph,orgNotes:org.slice(0,1000)}),true);
+   if(upd){await SDB.put(upd);n++}
+  }
+  cbFillUndoSnap=snap.length?snap:null;$('#nbFillUndo').hidden=!cbFillUndoSnap;
+  cbFillPending=[];$('#nbFillList').innerHTML='';$('#nbFillList').hidden=true;$('#nbFillApplyRow').hidden=true;
+  await reload();renderHome();
+  const t='Applied '+n+' '+(n===1?'portrait':'portraits')+'. Tap Undo all to revert.';
+  $('#nbFillMsg').textContent=t;live(t);
+ });
+ $('#nbFillUndo').addEventListener('click',async()=>{
+  if(!cbFillUndoSnap)return;
+  for(const s of cbFillUndoSnap){
+   if(s.addedImg)await SDB.delPhoto(s.addedImg).catch(()=>{});
+   await SDB.put(s.n);
+  }
+  cbFillUndoSnap=null;$('#nbFillUndo').hidden=true;
+  await reload();renderHome();
+  $('#nbFillMsg').textContent='Undid all filled portraits.';live('Undid all filled portraits.');
+ });
  $('#nbToQd').addEventListener('click',()=>{const list=chosen();if(!list.length)return;if(!confirm(list.length===1?'Add 1 note to Quote Deck as a new card?':'Add '+list.length+' notes to Quote Deck as new cards?'))return;const r=addToDeck(list);homeMsg(r.msg);live(r.msg)});
  $('#exToQd').addEventListener('click',()=>{if(!ed)return;const r=addToDeck([ed]);$('#exMsg').textContent=r.msg;live(r.msg)});
  if(window.AUTHORS_READY)AUTHORS_READY.then(fillAuthors).catch(()=>{});watch();syncControls()}
@@ -434,7 +608,7 @@ const qnorm=s=>String(s==null?'':s).normalize('NFKC').replace(/[\u2018\u2019\u20
 const dupKey=(t,a)=>qnorm(t)+'|'+qnorm(a);
 // Quote Deck card -> Copy-book fields. Pack cards keep a "Source: <url>" in notes: it becomes the work when the card has no source, otherwise it is dropped.
 function fromCard(c){const nt=String(c.notes||''),sn=/^Source: /.test(nt);let work=String(c.src||'').trim();if(sn&&!work)work=nt.slice(8).trim();
- return{text:String(c.q||''),author:String(c.who||''),work,orgNotes:sn?'':nt}}
+ const bp=typeof c.photo==='string'&&(c.photo==='none'||/^(p:[a-z0-9-]{1,40}|a:[a-z0-9_-]{1,60})$/i.test(c.photo))?c.photo:'';return{text:String(c.q||''),author:String(c.who||''),work,orgNotes:sn?'':nt,bp}}
 const plural=(n,a,b)=>n===1?a:b;
 function cbMsg(a,s){return a&&s?'Added '+a+' to Copy-book, skipped '+s+' already in Copy-book.':a?'Added '+a+' to Copy-book.':s?'Nothing added: '+plural(s,'that card is','all '+s+' are')+' already in Copy-book.':'Nothing added.'}
 function qdMsg(a,s){const d=s+plural(s,' duplicate',' duplicates');return a&&s?'Added '+a+' to Quote Deck, skipped '+d+'.':a?'Added '+a+' to Quote Deck.':s?'Nothing added to Quote Deck: skipped '+d+'.':'Nothing added.'}
@@ -442,7 +616,7 @@ function homeMsg(m){const el=$('#nbConv');if(!el)return;el.textContent=m;el.hidd
 async function addFromDeck(cards){const used=zset(null),have=new Set(notes.map(n=>dupKey(n.text,n.author))),add=[];let no=nextNo(),skip=0;const now=stamp(),day=today();
  for(const c of cards){const m=fromCard(c),k=dupKey(m.text,m.author);if(!m.text.trim()||have.has(k)){skip++;continue}
   const zid=CBZID.nextTop(used),n=CBFILES.note({id:rid(),zid,no,kind:'extract',text:m.text,remind:'',author:m.author,work:m.work,loc:'',year:'',dateRead:day,edition:'',tags:[],mine:'',agree:'',why:'',question:'',published:'',
-   orgNotes:m.orgNotes,raw:m.text,links:[],imageId:'',photo:null,made:now,edited:now},true);if(!n){skip++;continue}have.add(k);used.add(zid);no++;add.push(n)}
+   orgNotes:m.orgNotes,raw:m.text,links:[],imageId:'',photo:m.bp?{side:'back',bp:m.bp}:null,made:now,edited:now},true);if(!n){skip++;continue}have.add(k);used.add(zid);no++;add.push(n)}
  if(add.length)await SDB.putMany(add);await reload();renderHome();const msg=cbMsg(add.length,skip);homeMsg(msg);live(msg);return{added:add.length,skipped:skip,msg,ids:add.map(n=>n.id)}}
 function fromDeckSheet(opener){const st=STORE.get(),recv=new Set((st.received||[]).map(c=>c.id)),have=new Set(notes.map(n=>dupKey(n.text,n.author)));
  const rows=currentDeck().map(c=>({c,k:isSample(c.id)?'built':recv.has(c.id)?'recv':'mine',inCb:have.has(dupKey(c.q,c.who))}));
@@ -471,8 +645,7 @@ function fromDeckSheet(opener){const st=STORE.get(),recv=new Set((st.received||[
 const qdClean=(v,n)=>String(v==null?'':v).replace(/[\u0000-\u001f\u007f]/g,' ').replace(/\s+/g,' ').trim().slice(0,n);
 const qdSurname=n=>{const w=n.replace(/\(.*?\)/g,'').trim().split(/\s+/);const parts=w.filter(x=>!/^(de|von|van|der|la|le|du|da|di)$/i.test(x));return (parts[parts.length-1]||n).replace(/[.,]/g,'')};
 function qdNextNo(){const s=STORE.get();return Math.max(0,...SAMPLE_DECK.map(x=>x.no||0),...(s.received||[]).map(x=>x.no||0),...(s.made||[]).map(x=>x.no||0))+1}
-function toCard(n,id,no){const who=String(n.author||'').trim()||'Unknown';
- return{id,no,who,sh:qdClean(qdSurname(who),40)||who.slice(0,40),q:String(n.text||''),src:[n.work,n.loc,n.published||n.year].map(x=>String(x||'').trim()).filter(Boolean).join(', '),notes:[n.mine,n.orgNotes].map(x=>String(x||'').trim()).filter(Boolean).join('\n\n')}}
+function toCard(n,id,no){const who=String(n.author||'').trim()||'Unknown';const c={id,no,who,sh:qdClean(qdSurname(who),40)||who.slice(0,40),q:String(n.text||''),src:[n.work,n.loc,n.published||n.year].map(x=>String(x||'').trim()).filter(Boolean).join(', '),notes:[n.mine,n.orgNotes].map(x=>String(x||'').trim()).filter(Boolean).join('\n\n')};const bp=n.photo&&n.photo.bp;if(bp){c.photo=bp;if(bp!=='none'&&window.PORTRAITS)c.pc=PORTRAITS.creditForBp(bp)}else if(!n.imageId&&window.PORTRAITS){const r=PORTRAITS.resolve(who,n.text);if(r){c.photo=r.bp;c.pc=r.credit}}return c}
 function addToDeck(list){const have=new Set(currentDeck().map(c=>dupKey(c.q,c.who))),add=[];let no=qdNextNo(),skip=0;
  for(const n of list){if(!n||!String(n.text||'').trim()){skip++;continue}const c=toCard(n,newCardId(),no),k=dupKey(c.q,c.who);if(have.has(k)){skip++;continue}have.add(k);no++;add.push(c)}
  if(add.length){const s=STORE.get();s.made=(s.made||[]).concat(add);STORE.set(s);try{if(window.BOX&&BOX.rebuild)BOX.rebuild()}catch(_){}}

@@ -90,4 +90,175 @@ function play(oldSrc,newSrc){const card=window.CARD&&CARD.card;if(!card)return P
     x.strokeStyle=`rgba(255,42,42,${(.4+.6*Math.sin(Math.min(1,m)*Math.PI)).toFixed(3)})`;x.lineWidth=5;x.strokeRect(3,3,294,414)}
    if(k<1)requestAnimationFrame(frame);else{layer.remove();res()}}requestAnimationFrame(frame)})})
   .catch(()=>{layer.remove()})}
-window.REFORGE={bake,srcRect,jpegOf:async()=>baked,useImage(im){img=im;zoom=1;resetPan();drawCrop()},async bakeCurrent(){baked=await bake();return baked}}})();
+window.REFORGE={bake,srcRect,jpegOf:async()=>baked,useImage(im){img=im;zoom=1;resetPan();drawCrop()},async bakeCurrent(){baked=await bake();return baked}}
+// ---- Part 2: Use top portrait, No portrait, and Fill missing portraits (Quote Deck) ----
+const rfTop=$('#rfTop'),rfNone=$('#rfNone'),rfTopUndo=$('#rfTopUndo');
+let topPrev=null;
+function refreshCard(c){if(window.VIEWER)VIEWER.load(c);if(window.BOX&&BOX.rebuild)BOX.rebuild()}
+
+let rfTopWho='',rfTopId='';
+function hideRfTopAsk(){const a=$('#rfTopAsk');if(a)a.hidden=true;rfTopWho='';rfTopId=''}
+if(rfTop)rfTop.addEventListener('click',()=>{
+  const c=window.VIEWER&&VIEWER.data;if(!c||!window.PORTRAITS)return;
+  if(navigator.onLine===false){live.textContent='Offline: search needs a connection.';return}
+  const who=String(c.who||'').trim();
+  if(!who){live.textContent='This card has no writer name to search for.';return}
+  rfTopWho=who;rfTopId=c.id;
+  $('#rfTopAskT').textContent='Searches Wikimedia for "'+who+'". Sends that name and your IP address.';
+  $('#rfTopAsk').hidden=false;live.textContent=$('#rfTopAskT').textContent;$('#rfTopGo').focus();
+});
+const rfTopNo=$('#rfTopNo');
+if(rfTopNo)rfTopNo.addEventListener('click',()=>{hideRfTopAsk();live.textContent='Cancelled. Nothing was sent.';rfTop&&rfTop.focus()});
+const rfTopGo=$('#rfTopGo');
+if(rfTopGo)rfTopGo.addEventListener('click',async()=>{
+  const c=window.VIEWER&&VIEWER.data,who=rfTopWho,id=rfTopId;hideRfTopAsk();
+  if(!c||!who||c.id!==id||!window.PORTRAITS)return;
+  if(navigator.onLine===false){live.textContent='Offline: search needs a connection.';return}
+  rfTop.disabled=true;rfTop.textContent='Searching…';live.textContent='Searching Wikimedia for '+c.who+'…';
+  try{
+    const hit=await PORTRAITS.fetchTopPortrait(c.who);
+    if(!hit){live.textContent='No usable portrait found on Wikimedia for '+c.who+'.';return}
+    const r=await PORTRAITS.redrawToCard(hit.url);
+    topPrev={id:c.id,photo:c.photo||'',pc:c.pc||''};
+    await STORE.saveReforge(c.id,r.blob,PORTRAITS.shortCredit(hit.credit));
+    c.photo=r.dataUrl;c.pc=PORTRAITS.shortCredit(hit.credit);
+    STORE.update(c);refreshCard(c);
+    if(rfTopUndo)rfTopUndo.hidden=false;
+    live.textContent='Top portrait applied for '+c.who+'. Tap Undo portrait to revert.';
+  }catch(e){
+    live.textContent=(e&&e.message)||'Search failed. Try again.';
+  }finally{rfTop.disabled=false;rfTop.textContent='Use top portrait'}
+});
+
+if(rfTopUndo)rfTopUndo.addEventListener('click',async()=>{
+  if(!topPrev)return;
+  const c=currentDeck().find(x=>x.id===topPrev.id);if(!c)return;
+  await STORE.dropReforge(c.id);
+  c.photo=topPrev.photo;c.pc=topPrev.pc;
+  STORE.update(c);topPrev=null;rfTopUndo.hidden=true;refreshCard(c);
+  live.textContent='Portrait undone.';
+});
+
+if(rfNone)rfNone.addEventListener('click',async()=>{
+  const c=window.VIEWER&&VIEWER.data;if(!c)return;
+  await STORE.dropReforge(c.id);
+  c.photo='none';c.pc='';
+  STORE.update(c);if(rfTopUndo)rfTopUndo.hidden=true;topPrev=null;refreshCard(c);
+  live.textContent='No portrait set for '+c.who+'.';
+});
+
+// ---- Bulk Fill missing portraits in Quote Deck box ----
+const fillBtn=$('#fillPortraits'),fBox=$('#qdFillBox'),fNotice=$('#qdFillNotice'),fGo=$('#qdFillGo'),fUndo=$('#qdFillUndo'),fClose=$('#qdFillClose'),fMsg=$('#qdFillMsg'),fList=$('#qdFillList'),fApplyRow=$('#qdFillApplyRow'),fApply=$('#qdFillApply');
+let qdPending=[],qdUndoSnap=null;
+function qdMissing(){
+  const missing=currentDeck().filter(c=>!c.photo);
+  const bundled=[],remote=[],distinct=new Map();
+  for(const c of missing){
+    const r=window.PORTRAITS?PORTRAITS.resolve(c.who,c.q):null;
+    if(r)bundled.push({c,r});
+    else{
+      const k=window.PORTRAITS?PORTRAITS.normName(c.who):String(c.who||'').trim().toLowerCase();
+      if(k){remote.push({c,k});if(!distinct.has(k))distinct.set(k,c.who)}
+    }
+  }
+  return{missing,bundled,remote,distinct};
+}
+function openQdFill(){
+  if(!fBox)return;
+  const info=qdMissing();
+  qdPending=[];fList.innerHTML='';fList.hidden=true;fApplyRow.hidden=true;fMsg.textContent='';
+  const n=info.distinct.size,b=info.bundled.length;
+  if(!n&&!b){
+    fNotice.textContent='Every card in the box already has a portrait (or is set to No portrait).';
+    fGo.hidden=true;
+  }else{
+    fGo.hidden=false;
+    fNotice.textContent=(n>0?'Searches Wikimedia for '+n+(n===1?' author name':' author names')+'. Sends those names and your IP address.':'No outside search needed.')+(b>0?' ('+b+' bundled offline '+(b===1?'portrait':'portraits')+' will be filled first.)':'');
+  }
+  fBox.hidden=false;fBox.scrollIntoView({block:'nearest'});
+}
+if(fillBtn)fillBtn.addEventListener('click',openQdFill);
+if(fClose)fClose.addEventListener('click',()=>{fBox.hidden=true;fillBtn&&fillBtn.focus()});
+if(fGo)fGo.addEventListener('click',async()=>{
+  const info=qdMissing();
+  fGo.disabled=true;qdPending=[];fList.innerHTML='';fList.hidden=true;fApplyRow.hidden=true;
+  const snap=[];
+  // 1. Fill bundled writers offline first
+  for(const item of info.bundled){
+    snap.push({id:item.c.id,photo:item.c.photo||'',pc:item.c.pc||'',hadReforge:false});
+    item.c.photo=item.r.bp;item.c.pc=item.r.credit;STORE.update(item.c);
+  }
+  if(info.bundled.length&&window.BOX&&BOX.rebuild)BOX.rebuild();
+  if(!info.distinct.size){
+    qdUndoSnap=snap.length?snap:null;if(fUndo)fUndo.hidden=!qdUndoSnap;
+    fMsg.textContent='Filled '+info.bundled.length+' bundled '+(info.bundled.length===1?'portrait':'portraits')+' offline.';
+    fGo.disabled=false;return;
+  }
+  if(navigator.onLine===false){
+    qdUndoSnap=snap.length?snap:null;if(fUndo)fUndo.hidden=!qdUndoSnap;
+    fMsg.textContent='Offline: search needs a connection.'+(info.bundled.length?' '+info.bundled.length+' bundled defaults were filled offline.':' Bundled defaults still appear.');
+    fGo.disabled=false;return;
+  }
+  // 2. Search remaining distinct authors one at a time, >= 1 second apart
+  const byKey=new Map();let stopped='';let idx=0;
+  for(const [k,who] of info.distinct.entries()){
+    if(idx>0)await new Promise(r=>setTimeout(r,1050));
+    idx++;
+    fMsg.textContent='Searching '+idx+'/'+info.distinct.size+': '+who+'…';
+    try{
+      const hit=await PORTRAITS.fetchTopPortrait(who);
+      if(hit){
+        const r=await PORTRAITS.redrawToCard(hit.url);
+        byKey.set(k,{who,hit,r});
+      }
+    }catch(e){
+      stopped=(e&&e.code==='429')?'Stopped on HTTP 429 (rate limited). Keeping what was found.':'Stopped on error: '+((e&&e.message)||'search failed')+'. Keeping what was found.';
+      break;
+    }
+  }
+  // Build review list
+  for(const item of info.remote){
+    const found=byKey.get(item.k);if(!found)continue;
+    qdPending.push({c:item.c,who:found.who,hit:found.hit,r:found.r});
+    const li=document.createElement('li');
+    li.innerHTML='<label class="qd-fill-item"><input type="checkbox" checked data-id="'+esc(item.c.id)+'"><img alt="" src="'+found.r.dataUrl+'"><span><b>'+esc(found.who)+'</b><i>'+esc(PORTRAITS.shortCredit(found.hit.credit))+'</i></span></label>';
+    fList.appendChild(li);
+  }
+  if(qdPending.length){
+    fList.hidden=false;fApplyRow.hidden=false;
+    fMsg.textContent=(stopped?stopped+' ':'')+'Found '+qdPending.length+' '+(qdPending.length===1?'portrait':'portraits')+'. Untick any you do not want, then tap Apply checked.';
+  }else{
+    fMsg.textContent=stopped||'No new portraits found on Wikimedia.';
+  }
+  if(snap.length){qdUndoSnap=snap;if(fUndo)fUndo.hidden=false}
+  fGo.disabled=false;
+});
+if(fApply)fApply.addEventListener('click',async()=>{
+  const checked=new Set([...fList.querySelectorAll('input[type=checkbox]:checked')].map(x=>x.dataset.id));
+  const snap=qdUndoSnap?qdUndoSnap.slice():[];let n=0;
+  for(const p of qdPending){
+    if(!checked.has(p.c.id))continue;
+    snap.push({id:p.c.id,photo:p.c.photo||'',pc:p.c.pc||'',hadReforge:true});
+    await STORE.saveReforge(p.c.id,p.r.blob,PORTRAITS.shortCredit(p.hit.credit));
+    p.c.photo=p.r.dataUrl;p.c.pc=PORTRAITS.shortCredit(p.hit.credit);
+    STORE.update(p.c);n++;
+  }
+  qdUndoSnap=snap.length?snap:null;if(fUndo)fUndo.hidden=!qdUndoSnap;
+  qdPending=[];fList.innerHTML='';fList.hidden=true;fApplyRow.hidden=true;
+  if(window.BOX&&BOX.rebuild)BOX.rebuild();
+  fMsg.textContent='Applied '+n+' '+(n===1?'portrait':'portraits')+'. Tap Undo all to revert.';
+  live.textContent=fMsg.textContent;
+});
+if(fUndo)fUndo.addEventListener('click',async()=>{
+  if(!qdUndoSnap)return;
+  for(const s of qdUndoSnap){
+    const c=currentDeck().find(x=>x.id===s.id);if(!c)continue;
+    if(s.hadReforge)await STORE.dropReforge(c.id);
+    c.photo=s.photo;c.pc=s.pc;STORE.update(c);
+  }
+  qdUndoSnap=null;fUndo.hidden=true;
+  if(window.BOX&&BOX.rebuild)BOX.rebuild();
+  fMsg.textContent='Undid all filled portraits.';live.textContent=fMsg.textContent;
+});
+
+})();

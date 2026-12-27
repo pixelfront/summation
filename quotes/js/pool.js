@@ -18,8 +18,8 @@ function take(author,n){if(!MAN)return[];const ids=idsFor(author);if(!ids.length
  const seen=new Set(b.rest.concat(b.used));const fresh=ids.filter(id=>!seen.has(id));
  if(fresh.length)b.rest=b.rest.concat(shuffle(fresh));
  if(!b.rest.length&&!b.used.length)b.rest=shuffle(ids.slice());
- const out=[];for(let k=0;k<n;k++){if(!b.rest.length){b.rest=b.used.slice();b.used=[]}
+ const out=[];for(let k=0;k<n;k++){if(!b.rest.length){b.rest=b.used.slice();b.used=[];if(b.rest.length>1&&out.length&&b.rest[0]===out[out.length-1].id){const sw=b.rest[0];b.rest[0]=b.rest[1];b.rest[1]=sw}}
   if(!b.rest.length)break;const id=b.rest.shift();b.used.push(id);if(byId[id])out.push(byId[id])}
  st[author]={rest:b.rest,used:b.used};save(st);return out}
 function reset(author){const st=state();if(author)delete st[author];else for(const k of Object.keys(st))delete st[k];save(author?st:{});}
-return{load,take,reset,get manifest(){return MAN},byId:id=>byId[id]||null}})();
+return{load,take,reset,idsFor,get manifest(){return MAN},byId:id=>byId[id]||null}})();

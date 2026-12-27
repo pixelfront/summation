@@ -33,12 +33,12 @@ function highlight(i){act=i;list.querySelectorAll('li[data-id]').forEach((li,k)=
 function choose(id){if(!ready)return;const a=byId[id];if(!a||(a.t&&!showTrot()))return;author=a;inp.value=a.d;SFX.click&&SFX.click();
  pickd.innerHTML=`<span class="au-th big">${thumb(a)}</span><span class="au-tx"><b>${esc(a.d)}</b><small>${esc([a.s||'',yearsOf(a)].filter(Boolean).join(' \u00b7 '))}</small><small>${a.p?(a.pc?esc(a.pc):'Photo: Marxists Internet Archive (believed public domain)'):'No usable portrait: card uses the wireframe bust'}</small></span>`;
  pickd.hidden=false;render();live.textContent=`${a.d} picked${a.p?', with photo':', no photo, bust placeholder'}.`}
-function draft(){const a=author,fn=freeName();return{id:'preview',no:nextNo(),who:a?a.d:fn||'Pick or type a writer',sh:a?surname(a.n):fn?cleanTxt(surname(fn),40):'\u2014',q:q.value.trim()||'Type the quote. Short ones go big, long ones shrink, huge ones get the scroll well.',
- src:src.value.trim()||(a?'Source, year':''),photo:ownPhoto||(a&&a.p?'a:'+a.id:''),pc:ownPhoto?'Photo: own image':(a&&a.p&&a.pc?a.pc:''),trot:a&&a.t?1:0,author:a?a.id:'',notes:a?`${[a.s||'',yearsOf(a)].filter(Boolean).join(' \u00b7 ')}`:''}}
+function draft(){const a=author,fn=freeName(),qt=q.value.trim();let ph=ownPhoto||(a&&a.p?'a:'+a.id:''),pc=ownPhoto?'Photo: own image':(a&&a.p&&a.pc?a.pc:'');if(!ph&&!a&&fn&&window.PORTRAITS){const pm=PORTRAITS.resolve(fn,qt);if(pm){ph=pm.bp;pc=pm.credit}}return{id:'preview',no:nextNo(),who:a?a.d:fn||'Pick or type a writer',sh:a?surname(a.n):fn?cleanTxt(surname(fn),40):'\u2014',q:qt||'Type the quote. Short ones go big, long ones shrink, huge ones get the scroll well.',
+ src:src.value.trim()||(a?'Source, year':''),photo:ph,pc,trot:a&&a.t?1:0,author:a?a.id:'',notes:a?`${[a.s||'',yearsOf(a)].filter(Boolean).join(' \u00b7 ')}`:''}}
 function render(){const d=draft();
  prev.innerHTML=cardHTML(d,true);
  const el=prev.firstElementChild;el.classList.toggle('show-back',flip);el.style.transform=flip?'rotateY(180deg)':'';fitQuote(el,d);$('#mkAdd').disabled=!(author||freeName())||!q.value.trim();
- const mf=$('#mkFree');mf.hidden=!!author||!freeName();mf.textContent=`Typed name: ${freeName()} (not from the list${ownPhoto?'':', wireframe bust unless you add an image'})`;
+ const mf=$('#mkFree');mf.hidden=!!author||!freeName();const bundled=!ownPhoto&&window.PORTRAITS&&typeof PORTRAITS.matchAuthor==='function'&&!!PORTRAITS.matchAuthor(freeName());mf.textContent=bundled?`Typed name: ${freeName()} (uses bundled portrait unless you add an image)`:`Typed name: ${freeName()} (not from the list${ownPhoto?'':', wireframe bust unless you add an image'})`;
  $('#mkFlip').textContent=flip?'Show front':'Show back'}
 function nextNo(){const s=STORE.get();return Math.max(0,...BASE_DECK.map(d=>d.no),...s.received.map(d=>d.no||0),...(s.made||[]).map(d=>d.no||0))+1}
 let timelineOn=false,eraAt=0;
